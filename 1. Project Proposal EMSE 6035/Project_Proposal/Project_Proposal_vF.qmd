@@ -1,0 +1,278 @@
+---
+title: "Mobile AI Functionality"
+date: September 22, 2024
+author: Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti
+format: html
+theme: flatly
+toc: TRUE
+editor:
+  markdown:
+    wrap: 72
+---
+
+# Abstract
+
+This study focuses on a market analysis for a mobile AI software designed and intended for personal users. The analysis intends to quantify what specific product functionality characteristics are appealing to the targeted market across various demographics segments via a survey consisting of six key attributes: price, functionality, query use limits, accuracy, real-time data access, and system software integration level. The study establishes working definitions for each of these attributes to provide a baseline for this research and further study. Today, the AI assistant tool software space is increasingly competitive with recent developments from Apple’s Siri, Google Gemini, and OpenAI’s ChatGPT offerings, among many others. The product in this study is differentiated from the competing offerings by design: it is built top-down using human-centered design thinking rather than bottom-up based on what is theoretically possible.
+
+# Introduction
+
+The product within this study is AI software technology on personal mobile phones. The purpose of this technology is to enhance a user’s experience with their personal device by expanding its software intelligence and augmentation capabilities for tasks such as writing emails, generating ideas, managing notifications, performing tasks such as ride hailing, and much more. Figure 1 shows a high-level diagram of how the technology functions.
+
+![](fig1.png)
+
+<p style="text-align:center;">Figure 1: AI on mobile device diagram </p>
+
+Current market competitors are wide ranging with large variations in design and functionality. Three widely known competitors are 1) Apple Siri with Apple Intelligence, 2) ChatGPT, and 3) Google Gemini. At time of writing, Apple Intelligence is in beta and not yet available to customers [1]. These three competitors offer entries into the marketplace with Apple Intelligence being a free offering to current Apple device owners that is intended to enhance the integrated software-hardware experience, ChatGPT is a monthly subscription Large Language Model (LLM) that operates in a web browser or within applications, and Gemini from Google has multiple subscription levels ranging from free as part of their OS a paid subscription on other services that they offer such as Gmail. This sample of the competitive landscape demonstrates that there are many ways to enter this market; this project will analyze what is the best way to enter the market via an analysis of targeted customer preferences.
+
+# Market Opportunity
+
+### Identify Your Customer
+
+Our target audience consists of personal smartphone users. To achieve this, we plan to create and distribute concise surveys that gather user insights on their preferences and needs across a variety of key attributes. By engaging directly with users, we will gain a clearer understanding of the perceived value that AI integration brings to their mobile experience.  
+
+The survey will cover key factors such as pricing, functionality, and the overall user experience with AI technology. This will allow the researchers to analyze which features customers prioritize, whether they are willing to pay for enhanced capabilities, and how they perceive the balance between cost and utility.
+
+By collecting this data, we aim to tailor our AI product to align with user expectations and preferences. The insights gained from this feedback will be crucial in determining the most appealing pricing structure and feature space; this will directly help ensure that the offering resonates with smartphone users. This feedback-driven approach will be key to refining our product’s market fit and competitive advantage in a rapidly evolving AI landscape.
+
+
+### Identify Competitors
+
+Some main competitors in the AI space are Apple’s Siri (Apple Intelligence), OpenAI’s ChatGPT, and Google Gemini. Siri is built into Apple devices and provides a free, voice-command and task augmentation experience focused on improving user interaction with Apple products [1]. ChatGPT is best known for its advanced natural language processing capabilities, allowing for more complex conversations and problem-solving [2]. Gemini, from Google, primarily deployed as the full functionality offering in Google's own phone lineup, aims to personalize the user experience while providing intelligent user assist [3]. In terms of comparison, Siri is free, ChatGPT and Gemini both provide free and paid options [2][3]. When it comes to functionality, ChatGPT is best for handling complex conversations [4], while Siri and Gemini focus on simpler, device-specific tasks [1][3]. Additionally, Siri has select app-level access [1], while ChatGPT and Gemini provide more comprehensive access [2][3].
+
+### Identify Market Size
+
+The market for AI assistants is expected to grow significantly as smartphone with advanced computing hardware become more common and AI functionalities become further integrated into everyday life. The estimated overall global smartphone market size is estimated to grow from around ~\$1,900M in 2022 at a CAGR of ~5.3% to ~\$3,000M by 2031 [5]. However, not all of these devices will be capable of or ship with AI software capabilities that are core competitors to the product within this study. The subset of the global phone market with AI enabled hardware and software capabilities is estimated to grow at a 78% CAGR from 2024-2028 resulting in ~910M units by 2028 [6].
+
+With the above market data, it is clear that there is and will be a substantial market to enter with a Mobile AI software product. Even if this product only captures a few percent of the overall market, the Total Addressable Market (TAM) would still include tens of millions of phone units by 2028.
+
+# Product Attributes
+
+**Price**: The price will be measured in USD and will take on various levels. The base level will be $0 per month (i.e., free) which is typical when the technology is integrated into another device or if a user is using the lowest level of a tiered product. The remaining price levels will be ranging subscription costs per month. An either free or monthly subscription pricing model is the most common in the current marketplace, so the survey will ask respondents their willingness to pay in that manner. 
+
+**Functionality**: The functionality is measured as the percent of daily tasks that can be augmented with the use of the AI technology. This can be dependent on what type of model the AI is, ranging from a simple Large Language Model, a natural language model, a Large Action Model, or something that is context aware. Functionality is highly dependent on technological advances, but the survey intends to capture customer’s “what-if” desires for product evolution as technology capabilities evolve. 
+
+**Query limit**: This attribute is measured by how many queries that a user can make to the AI model per day. Many competitors have this limit dependent on the subscription level that a user has. Often, users have unlimited queries for premium subscriptions or when the technology is integrated into a device operating system.
+
+**Accuracy**: This is measured as a percentage and represents how often the AI outputs accurate information or accurately performs and action. This attribute will also most likely be modified based on how much access and capability the AI technology has as performing an action such as hailing a ride share has a different level of difficulty then rewriting an email.
+
+**Real-time data access**: This attribute details whether the AI technology has access to real-time information via the internet. This attribute is a binary option represented by True or False in the survey.
+
+**System software integration level**: This attribute will be measured on a scale of 1, 2, or 3. A rating of 1 represents no access, meaning the AI can only refer to pre-trained data and the current conversation. A 2 indicates app-level access, allowing the AI to refer to and perform actions within an application. A 3 signifies device-level access, enabling the AI to refer to and perform actions across the user's device. 
+
+Table 1 lists the attributes that will be included and lists the values for some of the competitors in the marketplace. Figure 2 then takes these attributes and maps them to the diagram shown in the introduction.
+
+<!-- ![](fig1.png) -->
+
+| Feature         | Range           | Units    | Demand | Apple Intelligence      | ChatGPT                | Gemini    |
+|-----------|-----------|-----------|-----------|-----------|-----------|-----------|
+| Price           | \$0-\$50        | USD/mo   | \-     | \$0       | \$0-\$20               | \$0-\$25  |
+| Functionality   | 10%-100%        | \% Tasks | \+     | N/A       | N/A                    | N/A       |
+| Query Limit     | Fixed-Unlimited | Count    | \+     | Unlimited | Subscription-Dependent | Unlimited |
+| Accuracy        | 10%-100%        | \%       | \+     | N/A       | N/A                    | N/A       |
+| Real-time data access | TRUE/FALSE      | Logical  | \+     | TRUE      | TRUE                   | TRUE      |
+| System software integration level    | 1-3\*           | Scale    | \+     | 3         | 1                      | 3         |
+
+\*1 = no access; 2 = app-level access; 3 = full device access.
+
+<p style="text-align:center;">Table 1: Product attributes</p>
+
+![](fig2.png)
+
+<p style="text-align:center;">Figure 2: Illustrative product function diagram</p>
+
+# Research Questions
+
+1.  **How do users value the accuracy of AI technology in understanding
+    and responding to their queries in natural language?**
+
+    -   Attribute: Accuracy
+
+    -   One of the key factors influencing how users value an AI product
+        is its accuracy in understanding and responding to their queries
+        in natural language. Users place significant importance on
+        whether the AI can consistently interpret their input correctly.
+        If they perceive the AI as accurate and reliable, they are more
+        likely to see it as valuable and worth using regularly. On the
+        other hand, if users experience frequent misunderstandings or
+        inaccurate responses, they may feel that the AI lacks value,
+        leading to frustration and abandonment of the product. This
+        research question is essential because it explores how users
+        value the AI’s ability to understand and respond accurately, and
+        how this perception influences their overall satisfaction and
+        engagement. A user's trust in the AI’s accuracy not only affects
+        their willingness to use the product but also plays a role in
+        whether they consider it worth recommending or investing time
+        and resources into. By understanding how much users value
+        accuracy in AI, we can gain insights into which aspects of
+        functionality are most critical to them and how that directly
+        affects their willingness to adopt and stay loyal to the
+        product. In essence, this question helps uncover how accuracy
+        serves as a primary driver of user value and satisfaction,
+        guiding product development to better meet user expectations and
+        enhance the perceived worth of the AI technology.
+
+2.  **How does the price of AI technology influence users' desirability
+    of accuracy?**
+
+    -   Attributes: Price and Accuracy
+
+    -   The research question explores how users desire the relationship
+        between the price of AI technology and its accuracy, as well as
+        their willingness to pay for premium services. Many AI products
+        offer paid features like improved accuracy, faster response
+        times, or the removal of limitations, but user perception of
+        whether these features are worth the cost plays a critical role
+        in their decision-making process. Understanding how price
+        affects users' perceptions of value helps to determine whether
+        they see the benefit in paying for premium services, or if they
+        believe free versions are sufficient for their needs. This
+        question focuses on how users weigh the cost of AI technology
+        against its perceived performance. If users believe that
+        higher-priced models significantly improve their experience by
+        offering more accurate responses, they may be more willing to
+        pay for subscriptions or one-time purchases. Conversely, if they
+        don't see a clear distinction in quality between free and paid
+        versions, they may hesitate to invest in premium options,
+        impacting the product’s ability to attract paying customers.
+        This research can help identify the factors that influence user
+        behavior when choosing between free and paid AI services,
+        shaping pricing strategies and market positioning.
+
+3.  **How do users prioritize AI features like real-time updates vs.
+    offline capabilities?**
+
+    -   Attributes: Functionality and Accuracy
+
+    -   Understanding how users prioritize AI features like real-time
+        updates versus offline capabilities is crucial because it
+        addresses their differing needs based on context and
+        functionality. Real-time data access allows for more accurate
+        and timely responses, especially for tasks requiring up-to-date
+        information, such as checking the weather, stock prices, or
+        news. Users who rely on this real-time accuracy may prioritize
+        AI systems that offer constant internet connectivity. On the
+        other hand, offline capabilities offer reliability and privacy,
+        allowing users to access core functions without an internet
+        connection, which is vital in areas with limited connectivity or
+        for tasks where privacy concerns are paramount. This research
+        question helps explore user preferences based on specific use
+        cases, revealing how different functionalities impact their AI
+        choices. Understanding this balance allows developers to create
+        a product that satisfies diverse user expectations and enhances
+        market fit.
+
+4.  **What level of access do users prefer in AI technology, and how
+    does it influence their perceptions of privacy and functionality?**
+
+    -   Attribute: Real-time data access
+
+    -   Understanding user preferences regarding the level of access
+        they grant to AI technology is crucial, as it directly impacts
+        their perceptions of both privacy and functionality. Users
+        generally face a trade-off between privacy concerns and the
+        added convenience or functionality that comes with giving an AI
+        greater access to their data. For instance, an AI with no access
+        (Level 1) might be seen as more privacy-conscious, but users may
+        feel limited in the functionality it offers. In contrast,
+        app-level access (Level 2) allows the AI to interact within
+        specific applications, providing more useful features while
+        still maintaining a moderate level of privacy. At the extreme,
+        complete data access (Level 3) gives the AI full control over
+        the user's data and device, which could dramatically improve
+        functionality but may also raise significant privacy concerns.
+        This research question explores how users balance these
+        concerns, influencing their trust and engagement with AI
+        products. Users who prioritize privacy may opt for limited
+        access, while those seeking convenience may prefer higher access
+        levels despite potential privacy risks. Understanding these
+        preferences helps inform product design, ensuring the right
+        balance between privacy and functionality.
+
+# Other Questions
+
+Among many outstanding questions regarding AI mobile tools and software, it is critical to understand key concepts of functionality, query scope, and accuracy for this specific product; these attributes are fundamental attributes to analyze market viability and interest. Although having working answers to each of these questions will provide a strong foundation for this product, it by no means is an exhaustive list of all questions relevant to the product and broader field. 
+
+1.  **What and who defines functionality within a task?**
+
+|       *Sub-questions*
+
+-   Is functionally defined by the designer and developer or end-user,
+    or some combination of both stakeholders?
+-   Is the definition of functionally based on user satisfaction? If so,
+    does this change on a per-user basis?
+
+|       *Proposed path for resolution*
+
+-   Benchmark competitor approaches to functionality and performance
+    metrics
+-   Understand historic definition of functionality for non-AI related
+    software and SAAS tools (e.g., efficiency and management related
+    enterprise tools)
+-   Determine differentiation of functionality definitions in personal
+    vs. enterprise application (e.g., software subscriptions may be
+    tailored in different ways depending on the audience)
+
+2.  **What is the scope of a single query?**
+
+|       *Sub-questions*
+
+-   Does one query include all AI tool requests that are required to
+    sufficiently complete one task or is it for each individual request?
+-   Does the scope of a query change based on the definition of a task
+    and task completion? If so, how does it change?
+-   Does a query account for changes in the requested output (e.g., a
+    query that requires more processing power or tokens vs. one with
+    less)
+
+|       *Proposed path for resolution*
+
+-   Establish scope and definitions of task and functionality (question 1)  
+-   Benchmark competitor approaches to query measurement (incl. request
+    or task-based counting)
+
+3.  **What is accuracy and how is it quantified?**
+
+|       *Sub-questions*
+
+-   What does accuracy measure (e.g., logical response to prompt,
+    desired output for user, etc.)?
+-   Is accuracy measured on a macro level (e.g., platform-wide) or
+    micro-level (e.g., user-perception or by task type)?\
+-   Is accuracy determined by the designer and developer or end-user, or
+    some combination of both stakeholders?
+-   Is the definition of accuracy fluid between users?
+
+|       *Proposed path for resolution*
+
+-   Evaluate notion of accuracy and form hypothesis regarding its use as
+    a metric (i.e., if it is a consistent, quantifiable index of
+    performance)
+-   Review existing literature for LLM and generative AI relating to
+    accuracy baselines, calculations, and metrics
+-   Benchmark competitor approaches to generative AI / LLM accuracy
+    measurement
+
+# Attribution
+
+- Bryce wrote the abstract for the proposal, worked with Stephen on the Product Attributes table, and generated outstanding questions.
+- Stephen created the shared file system for organization, wrote the introduction to the AI technology that is going to be studied, and explained the product attributes after working with Bryce on the Product Attributes table.
+- Vidyullatha identified the customers of the AI technology being studied and worked with Taekwon on cataloging the research questions.
+- Faizan identified competitors and the market size; Bryce and Stephen rewrote the identified competitors and market size section to reflect correct information and property attributed sources.
+- Taekwon worked with Vidyullatha to catalogue the research questions.
+- All team members discussed all aspects of the proposal, and the individual sections were distributed across the team as described in this attribution section.
+- Stephen created the .qmd file and the initial complication; Bryce finalized the remaining edits and uploaded the file.
+
+
+# References
+
+[1] Apple. (2024). *Apple intelligence* [Online]. Available: https://www.apple.com/apple-intelligence/
+
+[2] OpenAI. (2024). *ChatGPT*. [Online]. Available: https://openai.com/chatgpt/
+
+[3] Hassabis, Demis & Pichai, Sundar. (2023, Dec. 6). *Google Gemini*. [Online]. Available: https://blog.google/technology/ai/google-gemini-ai/
+
+[4] OpenAI. (2024, May 13). *Hello GPT-4o*. [Online]. Available: https://openai.com/index/hello-gpt-4o/
+
+[5] Business Research Insights. (2024, Sep. 2). *Smartphone Market Size, Share, Growth, and Global Industry Analysis, By Type (Android, iOS, and Windows Phone), By Application (Children, Adults, and The Old), Regional Insights, and Forecast To 2031*. [Online]. Available: https://www.businessresearchinsights.com/market-reports/smartphone-market-101537
+
+[6] IDC Corporate. (2024, Jul. 30). *Worldwide Generative AI Smartphone Shipments Forecast to Reach 70% of the Market by 2028 with More Than 360% Growth in 2024, According to IDC*. [Online]. Available: https://www.idc.com/getdoc.jsp?containerId=prUS52478124

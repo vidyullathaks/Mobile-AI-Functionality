@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti">
+<meta name="dcterms.date" content="2024-11-17">
+
+<title>Mobile AI Functionality: Final Survey</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="survey_files/libs/clipboard/clipboard.min.js"></script>
+<script src="survey_files/libs/quarto-html/quarto.js"></script>
+<script src="survey_files/libs/quarto-html/popper.min.js"></script>
+<script src="survey_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="survey_files/libs/quarto-html/anchor.min.js"></script>
+<link href="survey_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="survey_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="survey_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="survey_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="survey_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mobile AI Functionality: Final Survey</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 17, 2024</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="welcome" class="level2 sd-page">
+<h2 class="anchored" data-anchor-id="welcome">Welcome</h2>
+<p>Welcome and thank you for taking our survey. We are a student group from The George Washington University, and we are interested in what would make having an <strong>AI software service on your smartphone</strong> desirable to you.</p>
+<center>
+<img src="images/gw_primary_2c_0.png" class="img-fluid" width="145">
+</center>
+<div class="cell">
+<div class="cell-output-display">
+<div data-next-page="consent" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+<section id="consent" class="level2 sd-page">
+<h2 class="anchored" data-anchor-id="consent">Consent</h2>
+<p>This survey is being conducted by students at The George Washington University. We will not be collecting any identifying data, such as your name or address. The entire survey will take approximately 10 to 15 minutes to complete. Your participation is voluntary, and you may stop the survey at any time.</p>
+<p>By taking this survey, I acknowledge that I am at least 18 years of age. I also acknowledge that my participation in this survey is voluntary and that I may withdraw at any time.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-consent_understand" data-question-id="consent_understand" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('consent_understand_interacted', true, {priority: 'event'});">
+<div id="consent_understand" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="consent_understand-label">
+<label class="control-label" id="consent_understand-label" for="consent_understand"><p>I have read and understand the above information.</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="consent_understand" value="yes">
+<span>Yes</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="consent_understand" value="no">
+<span>No</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="education" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+<div id="education" class="sd-page">
+<section id="education-information" class="level2">
+<h2 class="anchored" data-anchor-id="education-information">Education information</h2>
+<p><strong>1.&nbsp;Price</strong>: The amount you are willing to <em>pay per month</em> for the AI software service.</p>
+<p><strong>2.&nbsp;Functionality</strong>: The AI software can assist with or complete various tasks such as posting on social media, reading text messages, ordering food, making reservations, transcribing calls, and more.</p>
+<p>The functionality of the AI is categorized into three levels: Low, Medium, and High.</p>
+<ul>
+<li><p><em>Low</em> functionality: Complete a task within <em>one</em> source (e.g., edit grammar of an email draft)</p></li>
+<li><p><em>Medium</em> functionality: Complete a task with up to <em>three</em> sources (e.g., check calendar to schedule a video call via email)</p></li>
+<li><p><em>High</em> functionality: Complete a task with access to <em>all</em> relevant sources (i.e., cross-reference calendar, email, messages, and a flight booking website to help book the best flight)</p></li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If a task requires multiple sources, the AI tool will be able to seamlessly work between each.</p>
+</div>
+</div>
+<p><strong>3.&nbsp;Question limit</strong>: The number of questions or requests that you can ask the AI software <em>per day</em> (e.g., each input, such as “can you revise this email?” counts as a question)</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-next-page="cbc_practice" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_practice" class="sd-page">
+<section id="choice-practice" class="level2">
+<h2 class="anchored" data-anchor-id="choice-practice">Choice Practice</h2>
+<p>We’ll now begin the choice questions. For each question below, please choose the option you would most prefer.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-conjoint_price" data-question-id="conjoint_price" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('conjoint_price_interacted', true, {priority: 'event'});">
+<div id="conjoint_price" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="conjoint_price-label">
+<label class="control-label" id="conjoint_price-label" for="conjoint_price"><p>If these were your only options, which AI-enabled smartphone software service would you choose?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_price" value="low">
+<span>$5 per month</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_price" value="medium">
+<span>$25 per month</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_price" value="high">
+<span>$50 per month</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-conjoint_functionality" data-question-id="conjoint_functionality" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('conjoint_functionality_interacted', true, {priority: 'event'});">
+<div id="conjoint_functionality" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="conjoint_functionality-label">
+<label class="control-label" id="conjoint_functionality-label" for="conjoint_functionality"><p>If these were your only options, which AI-enabled smartphone software service would you choose?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_functionality" value="low">
+<span>Ability to complete a task within one source</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_functionality" value="medium">
+<span>Ability to complete a task with up to three sources</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_functionality" value="high">
+<span>Ability to complete a task with all relevant sources</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-conjoint_question_limit" data-question-id="conjoint_question_limit" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('conjoint_question_limit_interacted', true, {priority: 'event'});">
+<div id="conjoint_question_limit" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="conjoint_question_limit-label">
+<label class="control-label" id="conjoint_question_limit-label" for="conjoint_question_limit"><p>If these were your only options, which AI-enabled smartphone software service would you choose?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_question_limit" value="low">
+<span>Can ask up to 50 questions per day</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_question_limit" value="medium">
+<span>Can ask up to 250 questions per day</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_question_limit" value="high">
+<span>Can ask up to 500 questions per day</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_intro" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_intro" class="sd-page">
+<section id="choice-question-intro" class="level1">
+<h1>Choice Question Intro</h1>
+<p>Great work!</p>
+<p>We will now show you 6 sets of choice questions. Please select the option you would most prefer.</p>
+<p>Click the <strong>next</strong> button to begin.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-next-page="cbc_q1" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q1" class="sd-page">
+<section id="question-1" class="level1">
+<h1>Question 1</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q1" data-question-id="cbc_q1" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q1_interacted', true, {priority: 'event'});">
+<div id="cbc_q1" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q2" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q2" class="sd-page">
+<section id="question-2" class="level1">
+<h1>Question 2</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q2" data-question-id="cbc_q2" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q2_interacted', true, {priority: 'event'});">
+<div id="cbc_q2" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q3" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q3" class="sd-page">
+<section id="question-3" class="level1">
+<h1>Question 3</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q3" data-question-id="cbc_q3" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q3_interacted', true, {priority: 'event'});">
+<div id="cbc_q3" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q4" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q4" class="sd-page">
+<section id="question-4" class="level1">
+<h1>Question 4</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q4" data-question-id="cbc_q4" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q4_interacted', true, {priority: 'event'});">
+<div id="cbc_q4" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q5" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q5" class="sd-page">
+<section id="question-5" class="level1">
+<h1>Question 5</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q5" data-question-id="cbc_q5" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q5_interacted', true, {priority: 'event'});">
+<div id="cbc_q5" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q6" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q6" class="sd-page">
+<section id="question-6" class="level1">
+<h1>Question 6</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q6" data-question-id="cbc_q6" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q6_interacted', true, {priority: 'event'});">
+<div id="cbc_q6" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="critical_respondent" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="critical_respondent" class="sd-page">
+<section id="demographic-information" class="level2">
+<h2 class="anchored" data-anchor-id="demographic-information">Demographic information</h2>
+<p>Awesome, thank you for completing the choice questions!</p>
+<p>Now, please fill out the demographic questions below.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-age" data-question-id="age" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('age_interacted', true, {priority: 'event'});">
+<div id="age" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="age-label">
+<label class="control-label" id="age-label" for="age"><p>What is your age range? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="age" value="18-24">
+<span>18-24</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="25-34">
+<span>25-34</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="35-44">
+<span>35-44</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="45-54">
+<span>45-54</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="55-64">
+<span>55-64</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="65_and_above">
+<span>65 and above</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-gender" data-question-id="gender" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('gender_interacted', true, {priority: 'event'});">
+<div id="gender" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="gender-label">
+<label class="control-label" id="gender-label" for="gender"><p>What is your current gender identity? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="male">
+<span>Male</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="Female">
+<span>Female</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="non-binary">
+<span>Non-binary</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="other">
+<span>Other</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-gender_other" data-question-id="gender_other" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('gender_other_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="gender_other-label" for="gender_other"><p>Please specify your current gender identity:</p>
+</label>
+<input id="gender_other" type="text" class="shiny-input-text form-control" value="">
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-income" data-question-id="income" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('income_interacted', true, {priority: 'event'});">
+<div id="income" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="income-label">
+<label class="control-label" id="income-label" for="income"><p>What is your income level? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="income" value="less_than_10k">
+<span>Less than $10,000</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="10k_to_24k">
+<span>$10,000 to $24,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="25k_to_49k">
+<span>$25,000 to $49,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="50k_to_74k">
+<span>$50,000 to $74,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="75k_to_99k">
+<span>$75,000 to $99,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="100k_to_14k">
+<span>$100,000 to $149,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="150k_or_more">
+<span>$150,000 or more</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-race" data-question-id="race" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('race_interacted', true, {priority: 'event'});">
+<div id="race" class="form-group shiny-input-checkboxgroup shiny-input-container" role="group" aria-labelledby="race-label">
+<label class="control-label" id="race-label" for="race"><p>I identify my race as (select all that apply):</p>
+</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="white">
+<span>White</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="african_american">
+<span>African American</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="asian">
+<span>Asian</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="hispanic/latino">
+<span>Hispanic/Latino</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="american indian/alaska native">
+<span>American Indian/Alaska Native</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="native hawaiian/pacific_islander">
+<span>Native Hawaiian/Pacific Islander</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-job" data-question-id="job" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('job_interacted', true, {priority: 'event'});">
+<div id="job" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="job-label">
+<label class="control-label" id="job-label" for="job"><p>In which industry do you work? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="job" value="agriculture">
+<span>Agriculture</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="Data_Processing">
+<span>Data Processing</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="defense">
+<span>Defense</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="education">
+<span>Education</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="entertainment">
+<span>Entertainment</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="finance">
+<span>Finance</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="food_services">
+<span>Food Services</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="health_care">
+<span>Health Care</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="hotel_services">
+<span>Hotel Services</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="it">
+<span>IT</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="legal">
+<span>Legal</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="marketing">
+<span>Marketing</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="professional_services">
+<span>Professional Services</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="utilities">
+<span>Utilities</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="other">
+<span>Other</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-job_other" data-question-id="job_other" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('job_other_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="job_other-label" for="job_other"><p>Please specify your current industry:</p>
+</label>
+<input id="job_other" type="text" class="shiny-input-text form-control" value="">
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="other_questions" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="other_questions" class="sd-page">
+<section id="other-questions" class="level2">
+<h2 class="anchored" data-anchor-id="other-questions">Other questions</h2>
+<p>Almost there! Please complete the last few questions below to finish the survey.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-literate" data-question-id="literate" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('literate_interacted', true, {priority: 'event'});">
+<div id="literate" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="literate-label">
+<label class="control-label" id="literate-label" for="literate"><p>On a scale from 1-5, how digitally literate would you describe yourself? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="1 [few_digital_skills]">
+<span>1 [Few digital skills]</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="2">
+<span>2</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="3">
+<span>3</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="4">
+<span>4</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="5 [advanced_digital_user]">
+<span>5 [Advanced digital user]</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-smartphone" data-question-id="smartphone" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('smartphone_interacted', true, {priority: 'event'});">
+<div id="smartphone" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="smartphone-label">
+<label class="control-label" id="smartphone-label" for="smartphone"><p>Who makes your current smartphone? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="apple">
+<span>Apple</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="google">
+<span>Google</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="samsung">
+<span>Samsung</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="huawei">
+<span>Huawei</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="other">
+<span>Other</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="unsure">
+<span>Unsure</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-smartphone_other" data-question-id="smartphone_other" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('smartphone_other_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="smartphone_other-label" for="smartphone_other"><p>Please specify who makes your current smartphone:</p>
+</label>
+<input id="smartphone_other" type="text" class="shiny-input-text form-control" value="">
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-function" data-question-id="function" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('function_interacted', true, {priority: 'event'});">
+<div id="function" class="form-group shiny-input-checkboxgroup shiny-input-container" role="group" aria-labelledby="function-label">
+<label class="control-label" id="function-label" for="function"><p>Which of the following functions of your smartphone do you use? [select all that apply]</p>
+</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="voice_calling">
+<span>Voice calling</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="email">
+<span>Email</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="text_messaging ">
+<span>Text messaging</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="managing_your_calendar">
+<span>Managing your calendar</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="browsing_social_media (e.g. instagram, facebook, x)">
+<span>Browsing social media (e.g., Instagram, Facebook, X)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="listening_to_music (e.g. spotify, amazon, apple)">
+<span>Listening to music (e.g., Spotify, Amazon, Apple)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="online_shopping (e.g. amazon, target)">
+<span>Online shopping (e.g., Amazon, Target)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="ordering_food_delivery (e.g., uber eats, toast, grubhub, doordash)">
+<span>Ordering food delivery (e.g. Uber Eats, Toast, Grubhub, DoorDash)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="requesting_rides (e.g. uber, lyft)">
+<span>Requesting rides (e.g., Uber, Lyft)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="productivity">
+<span>Productivity (e.g., Google Drive, Box, Microsoft Office)</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="end_page" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="end_page" class="sd-page">
+<section id="end-page" class="level1">
+<h1>End Page</h1>
+<p>You’ve completed the survey. Thank you for your participation!</p>
+<p>You may close the window now.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="close-survey-button" onclick="Shiny.setInputValue('show_exit_modal', true, {priority: 'event'});" style="display: block; margin: auto;" type="button">Exit Survey</button>
+</div>
+<script>
+      Shiny.addCustomMessageHandler('closeWindow', function(message) {
+        window.close();
+        if (!window.closed) {
+          alert('Please close this tab manually to exit the survey.');
+        }
+      });
+    </script>
+</div>
+</div>
+</section>
+</div>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

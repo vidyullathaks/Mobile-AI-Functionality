@@ -1,0 +1,653 @@
+---
+title: "Pilot Analysis Group 3"
+author: Stephen Hilton
+date: November 3, 2024
+format:
+  html:
+    toc: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+knitr::opts_chunk$set(
+    warning = FALSE,
+    message = FALSE,
+    fig.path = "figs/",
+    fig.width = 7.252,
+    fig.height = 4,
+    comment = "#>",
+    fig.retina = 3
+)
+
+# Load libraries here
+library(tidyverse)
+library(here)
+```
+
+# Abstract
+
+This study focuses on a market analysis for a mobile AI software designed and intended for personal users. The analysis seeks to use survey data to generate a utility model for this software with the following attributes being studied: price, functionality, and question limit. The working definition for price is the cost per month of the software, for functionality is how many different function (texting, calendar, social media, ordering food, etc) the AI software is able to perform, and for question limit is the amount of requests that a user can make per day. While performing the pilot analysis, a key insight was that the education on the survey should be made simpler so that more people would understand what is being asked of them. 
+
+# Introduction
+
+The product within this study is AI software technology on personal mobile phones. The purpose of this technology is to enhance a user’s experience with their personal device by enhancing its software intelligence and augmentation capabilities for tasks such as writing emails, generating ideas, managing notifications, performing tasks such as ride hailing, and much more. Figure 1 shows a high-level diagram of how the technology functions. 
+
+<center>
+
+![](Images/Picture1.jpg)
+
+Figure 1: AI on Mobile Device Diagram
+
+</center>
+
+ 
+
+The attributes of AI software that are being investigated in this study are price, functionality, and question limit. These attributes were selected they are each things that other entries in the space advertise to consumers themselves. These other companies are 1) Apple Siri with Apple Intelligence, 2) ChatGPT, and 3) Google Gemini. At time of writing, Apple Intelligence is in beta and not yet available to customers \[1\]. These three competitors offer entries into the marketplace with Apple Intelligence being a free offering to current Apple device owners that is intended to enhance the integrated software-hardware experience, ChatGPT is a monthly subscription Large Language Model (LLM) that operates in a web browser or within applications, and Gemini from Google has multiple subscription levels ranging from free as part of their OS a paid subscription on other services that they offer such as Gmail.  
+
+# Survey Design
+
+## Eligibility Requirements
+
+The primary eligibility requirement for the survey was that respondents needed to be at least 18 years old, as reflected in the consent form. This requirement ensures that respondents are legally considered adults and capable of providing informed consent for participating in research. Additionally, participants were required to acknowledge their voluntary participation, which ensures ethical compliance in research studies. We also collected critical demographic information such as age, gender, income, race, and industry of employment, to understand the diversity of respondents and to control for these variables during analysis. These demographic questions help tailor insights to specific population segments and ensure the responses are relevant across various groups. 
+
+## Educational Material Presented
+
+To ensure respondents were adequately informed before answering the conjoint questions, we provided a section called "Education Information." This included a detailed explanation of the key attributes of the AI software, such as Price, Functionality, and Question Limit. These attributes were broken down into simple terms so that respondents could understand the differences between the options. This educational material ensured that the respondents had the necessary context to make informed choices in the conjoint questions. 
+
+## Attributes and Levels for Conjoint Choice Questions
+
+The conjoint survey aimed to understand preferences for a hypothetical AI-enabled smartphone service. The three main attributes selected were: 
+
+   - **Price**: The amount the respondent would be willing to pay per month for the service, with levels at \$5, \$10, and \$25. 
+
+   - **Functionality**: This reflects the number of tasks the AI can perform across various applications (Low, Medium, High functionality). 
+
+   - **Question** **Limit**: The number of times the AI could be asked questions per day (50, 250, or Unlimited). 
+
+ These attributes and levels were chosen based on relevance to potential consumers of AI services and to capture trade-offs between cost and service functionality. Each question presented 3 alternatives (price, functionality, question limit combinations) for the respondent to choose from. There were a total of 8 choice questions per respondent to cover enough variability in preferences without overwhelming the participant. 
+
+## No Choice Option
+
+A "no-choice" option was not explicitly included in this survey. All respondents were required to choose among the provided alternatives in each conjoint question. The absence of a no-choice option was deliberate to force participants to make a trade-off among the options, ensuring that their preferences were captured more clearly. 
+
+## Example Conjoint Question
+
+An example conjoint question from the survey would look like this: 
+
+“If these were your only options, which AI-enabled smartphone software service would you choose?” 
+
+Options:  
+
+1.  **Price**: \$10 
+
+<!-- -->
+
+2.  **Functionality**: Low 
+
+<!-- -->
+
+3.  **Question** **Limit**: Unlimited 
+
+The respondent would choose between several combinations of these attributes.  
+
+Find the below figure 2 for the screenshot of one of the conjoint questions from the survey.  
+
+<center>
+
+![](Images/Picture1.png)
+
+Figure 2: Screenshot of a conjoint question from the survey
+
+</center>
+
+ 
+
+This design approach ensures that respondents are adequately prepared, the choice questions are relevant and balanced, and meaningful insights into preferences for AI-enabled smartphone services can be derived. 
+
+# Pilot Data Analysis
+
+In this section, the various analyses carried out are described. 
+
+## Sample Description
+
+The pilot sample saw 62 respondents with a total of 372 possible conjoint questions answers. Due to the data cleaning described in the next section, this was not the real total number or respondents and answered used for this analysis. After performing this data cleaning, the total number of usable respondents was 28 and the total number of conjoint questions answered was 168. The target demographic of this study is smartphone users who use their smartphone for \>50% of their daily tasks. The sample for this pilot survey was the team’s classmates and they all fall within this target demographic. 
+
+## Data Cleaning
+
+In the data cleaning process, several steps were taken to ensure that only valid and reliable responses were kept for further analysis. Here's a detailed explanation of the filtering process applied: 
+
+### 1. Initial Data Formatting and Time Calculation
+
+First, we computed the total time each respondent took to complete the survey (\`time_total\`) as well as the specific time spent on the conjoint choice questions (\`time_cbc_total\`). This helped in identifying the pacing of respondents and spotting potential anomalies. 
+
+### 2. Removing Incomplete Responses
+
+We filtered out any respondents who did not complete all six choice questions. If any \`cbc_qX\` field was missing (\`NA\`), that respondent was excluded from the analysis. This ensured that all data used in the analysis came from fully completed surveys. After this step, the dataset was reduced to retain only those respondents who answered all required questions. 
+
+### 3. Removing Responses with Identical Answers
+
+Respondents who selected the same alternative for all choice questions were flagged and removed. The rationale behind this was to avoid keeping responses where participants might have been disengaged or providing careless answers (i.e., choosing the same option without thoughtful consideration). We created a \`cbc_all_same\` variable to track this, and after filtering out these respondents, we reduced the dataset further to only include those with varied and potentially more thoughtful answers. 
+
+### 4. Filtering Based on Completion Time
+
+We examined the time each respondent spent on the survey, particularly focusing on the total time (\`time_min_total\`) and the time spent on choice questions (\`time_min_cbc\`). Respondents who completed the survey too quickly were identified by calculating the 10th percentile of total survey completion time (\`time_10\`). Those who finished below this threshold were likely to have rushed through the survey, so they were excluded to maintain data quality. This helped in eliminating potentially low-effort or careless responses that might distort the results. 
+
+### 5. Summary of Acceptable vs. Rejected Responses
+
+After applying the above filters, a certain number of responses were deemed acceptable, while others were rejected based on the criteria: 
+
+-   Rejected Responses: Respondents who did not complete all questions, gave identical answers, or finished the survey too quickly. 
+
+<!-- -->
+
+-   Accepted Responses: Those who provided complete answers, exhibited variability in their responses, and took a reasonable amount of time to finish the survey. 
+
+The exact numbers of acceptable and rejected responses can be derived from the \`nrow()\` function used at various points in the code, but overall, only high-quality responses were kept for further analysis. 
+
+The filtering processes, such as removing incomplete surveys, excluding respondents who provided identical answers, and filtering based on time, were essential to ensure data quality. These criteria were selected to: 
+
+-   Minimize the impact of low-effort or invalid responses. 
+
+<!-- -->
+
+-   Ensure that the retained data came from engaged respondents who gave meaningful and thoughtful answers. 
+
+<!-- -->
+
+-   Improve the reliability and validity of the conjoint analysis results by focusing on data from respondents who followed survey instructions and took a reasonable amount of time to complete it.  
+
+By implementing these cleaning steps, we aimed to maintain the integrity of the data and ensure that the results would be based on high-quality responses. 
+
+## Modeling
+
+The utility model estimated during the pilot analysis is: 
+
+![](Images/UtilityModel.png)
+
+<center>Eq 1: Utility Model</center>
+
+The variables for in the utility model are represented in the following table along with the standard error, z-value, and Pr (\>\|z\|) for each variable: 
+
+|     |                          |             |            |         |             |
+|-----|--------------------------|-------------|------------|---------|-------------|
+|     | Xi                       | βi          | Std. Error | z-value | Pr(\>\|z\|) |
+| 1   | Price\$25                | -0.12882712 | 0.3182     | -0.4049 | 0.685582    |
+| 2   | Price\$5                 | 0.87770428  | 0.28265    | 3.1053  | 0.001901    |
+| 3   | Price\$50                | -1.16975856 | 0.33469    | -3.495  | 0.000474    |
+| 4   | functionality_high       | 0.63118614  | NaN        | NaN     | NaN         |
+| 5   | functionality_low        | -0.27275212 | NaN        | NaN     | NaN         |
+| 6   | functionality_medium     | -0.35843402 | NaN        | NaN     | NaN         |
+| 7   | Question_limit_50        | -0.25830480 | 33124      | 0       | 0.999994    |
+| 8   | Question_limit_250       | 0.17490655  | 33124      | 0       | 0.999996    |
+| 9   | Question_limit_unlimited | 0.08339824  | 33124      | 0       | 0.999998    |
+
+:
+
+<center>Table 1: Utility Model Variables</center>
+
+The beta values displayed in the above table show a negative correlation between the price rising and the utility. As functionality decreases the beta value decreases and the same results are seen with the question limit. This shows the expected result that the more the software is capable of and the cheaper the price, the more desirable the software is. For the final analysis, the values for price and question limit will be continuous so there will be less beta values in the final utility model but they will allow for the input of different prices and question limits that will allow researchers to find an optimal product. 
+
+## Power Analysis
+
+<center>
+
+![](Images/PowerAnalysis.png)
+
+Figure 3: Power Analysis Results 
+
+</center>
+
+Figure 3 illustrates how sample size impacts the accuracy of estimates for factors affecting user preferences, with coefficients for 'Price' at -0.2, 'Functionality' at 0.1, and 'QuestionLimit' at -0.1 and 0.1. These coefficients capture the estimated direction and strength of each factor’s influence: 'Price' has a negative effect, suggesting that higher prices reduce user preference; 'Functionality' has a positive effect, indicating that higher functionality increases preference; and 'QuestionLimit' has mixed effects based on the limits set. As shown in Figure 3, increasing the sample size reduces the standard errors for each coefficient, making the estimates more precise. At around a sample size of 150, the standard errors level off, indicating that further increases in sample size provide minimal additional precision. Among the factors, "Price" has the smallest standard error, meaning it's estimated more accurately than "Functionality" and "QuestionLimit". With a reference threshold shown by the red dashed line, a sample size of about 150 seems enough to get reliable estimates for all coefficients, balancing accuracy with resources. 
+
+# Changes to Final Survey
+
+Due to results and feedback on the survey, there are a couple changes that the researchers intend to make for the final survey. The first is to reduce the education text so that more people will read it. The next is ensuring the randomness of the conjoint questions. Lastly, the researchers will consider the need for any additional weed out questions like if a user wants an AI software product. 
+
+# Attribution
+
+Stephen: Reviewed modelling code and made modifications. Wrote the abstract, introduction, modeling, and changes section to this report. Answered questions and provided guidance on this assignment. 
+
+Bryce: Reviewed code and is working on making modifications such as continuous variables for the next analysis. Answered questions and provided guidance on this assignment. 
+
+Faizan: Working on making modifications such as continuous variables for the next analysis. 
+
+Taekwon: Wrote the code for the power analysis and wrote the results into this report. 
+
+Vidyullatha: Downloaded the survey data and wrote the code for cleaning and modeling. Wrote the survey design and data cleaning sections of this report. 
+
+# Appendix
+
+**Appendix: Conjoint Survey for Mobile AI Functionality** 
+
+The following is a full copy of the conjoint survey used in our pilot study, aimed at understanding the desirable attributes of AI software services for smartphone users. This survey was administered to collect data on respondent preferences across a variety of AI service functionalities, pricing, and limits on usage. Below, an example conjoint choice question is provided to illustrate the choice format, as the specific choice levels varied for each question. 
+
+--- 
+
+**Mobile AI Functionality: Pilot Survey** 
+
+Date: October 15, 2024   
+
+Authors: Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti   
+
+--- 
+
+**Survey Content and Example Questions** 
+
+--- 
+
+**Welcome**  
+
+Thank you for participating in our survey. This study, conducted by students from The George Washington University, aims to understand preferences for AI software services on smartphones. 
+
+--- 
+
+**Consent**  
+
+Your participation in this survey is voluntary and will take approximately 10 to 15 minutes. All responses are anonymous, and you may withdraw at any point. 
+
+\- Question: "I have read and understand the above information."   
+
+  - Options:  
+
+    - Yes  
+
+    - No  
+
+--- 
+
+**Education Information**  
+
+1\. Price: Monthly cost of the AI service.   
+
+2\. Functionality: The AI’s ability to handle tasks across applications (Low, Medium, High functionality levels).   
+
+   - Low functionality: Single task, single application.   
+
+   - Medium functionality: Up to five tasks, across applications.   
+
+   - High functionality: More than five tasks, across applications.   
+
+3\. Question Limit: Number of inquiries allowed per day. 
+
+--- 
+
+**Choice Practice and Example**  
+
+Participants are introduced to the choice-based question format. 
+
+Please select the option you most prefer in each question below: 
+
+1.  Monthly Subscription Cost 
+
+-   \$5 per month 
+
+<!-- -->
+
+-   \$25 per month 
+
+<!-- -->
+
+-   \$50 per month 
+
+2.  Task Capability 
+
+-   Can perform 1 task 
+
+<!-- -->
+
+-   Can perform up to 5 tasks 
+
+<!-- -->
+
+-   Can perform more than 5 tasks 
+
+3.  Daily Question Limit 
+
+-   50 questions per day 
+
+<!-- -->
+
+-   250 questions per day 
+
+<!-- -->
+
+-   Unlimited questions per day 
+
+--- 
+
+**Choice Sets** 
+
+You will now be presented with 6 sets of questions, where you will select the option you prefer from each set. 
+
+Example: \
+Question 4 \
+(4 of 6) If these were your only options, which AI-enabled smartphone software service would you choose? 
+
+-   Option 1: 
+
+<!-- -->
+
+-   Price: \$50 
+
+<!-- -->
+
+-   Functionality: Medium 
+
+<!-- -->
+
+-   Question Limit:250 
+
+<!-- -->
+
+-   Option 2: 
+
+<!-- -->
+
+-   Price: \$5 
+
+<!-- -->
+
+-   Functionality: Medium 
+
+<!-- -->
+
+-   Question Limit: Unlimited 
+
+<!-- -->
+
+-   Option 3: 
+
+<!-- -->
+
+-   Price: \$5 
+
+<!-- -->
+
+-   Functionality: Low 
+
+<!-- -->
+
+-   Question Limit: 250 
+
+  
+
+  
+
+--- 
+
+**Demographic Information** 
+
+Participants are asked about their age, gender, income, race, industry of employment, digital literacy, and smartphone use. 
+
+Thank you for completing the choice questions! Please provide additional information below: 
+
+1.  Age Range 
+
+-   18-24 
+
+<!-- -->
+
+-   25-34 
+
+<!-- -->
+
+-   35-44 
+
+<!-- -->
+
+-   45-54 
+
+<!-- -->
+
+-   55-64 
+
+<!-- -->
+
+-   65 and above 
+
+<!-- -->
+
+-   Prefer not to say 
+
+2.  Gender Identity 
+
+-   Male 
+
+<!-- -->
+
+-   Female 
+
+<!-- -->
+
+-   Non-binary 
+
+<!-- -->
+
+-   Other 
+
+<!-- -->
+
+-   Prefer not to say 
+
+3.  Income Level 
+
+-   Less than \$10,000 
+
+<!-- -->
+
+-   \$10,000 to \$24,999 
+
+<!-- -->
+
+-   \$25,000 to \$49,999 
+
+<!-- -->
+
+-   \$50,000 to \$74,999 
+
+<!-- -->
+
+-   \$75,000 to \$99,999 
+
+<!-- -->
+
+-   \$100,000 to \$149,999 
+
+<!-- -->
+
+-   \$150,000 or more 
+
+<!-- -->
+
+-   Prefer not to say 
+
+4.  Race/Ethnicity 
+
+-   White 
+
+<!-- -->
+
+-   African American 
+
+<!-- -->
+
+-   Asian 
+
+<!-- -->
+
+-   Hispanic/Latino 
+
+<!-- -->
+
+-   American Indian/Alaska Native 
+
+<!-- -->
+
+-   Native Hawaiian/Pacific Islander 
+
+<!-- -->
+
+-   Prefer not to say 
+
+5.  Industry 
+
+-   Agriculture 
+
+<!-- -->
+
+-   Data Processing 
+
+<!-- -->
+
+-   Defense 
+
+<!-- -->
+
+-   Education 
+
+<!-- -->
+
+-   Entertainment 
+
+<!-- -->
+
+-   Finance 
+
+<!-- -->
+
+-   Food Services 
+
+<!-- -->
+
+-   Health Care  
+
+<!-- -->
+
+-   Hotel Services 
+
+<!-- -->
+
+-   IT 
+
+<!-- -->
+
+-   Legal 
+
+<!-- -->
+
+-   Marketing 
+
+<!-- -->
+
+-   Professional Services 
+
+<!-- -->
+
+-   Utilities 
+
+<!-- -->
+
+-   Other 
+
+<!-- -->
+
+-   Prefer not to say 
+
+--- 
+
+**Additional Smartphone Usage Questions** 
+
+1.  Digital Literacy \
+    Rate your digital literacy on a scale of 1 to 5: 
+
+-   1 (Few digital skills)  
+
+<!-- -->
+
+-   2 
+
+<!-- -->
+
+-   3 
+
+<!-- -->
+
+-   4 
+
+<!-- -->
+
+-   5 (Advanced digital user) 
+
+2.  Smartphone Brand 
+
+-   Apple 
+
+<!-- -->
+
+-   Google 
+
+<!-- -->
+
+-   Samsung 
+
+<!-- -->
+
+-   Huawei 
+
+<!-- -->
+
+-   Other 
+
+<!-- -->
+
+-   Unsure 
+
+3.  Smartphone Function Usage 
+
+-   Voice calling 
+
+<!-- -->
+
+-   Email 
+
+<!-- -->
+
+-   Text messaging 
+
+<!-- -->
+
+-   Managing calendar 
+
+<!-- -->
+
+-   Browsing social media 
+
+<!-- -->
+
+-   Listening to music 
+
+<!-- -->
+
+-   Online shopping 
+
+<!-- -->
+
+-   Ordering food delivery 
+
+<!-- -->
+
+-   Requesting rides 
+
+<!-- -->
+
+-   Productivity apps 
+
+--- 
+
+End of Survey   
+
+Upon completion, participants are thanked for their responses. 
+
+ 

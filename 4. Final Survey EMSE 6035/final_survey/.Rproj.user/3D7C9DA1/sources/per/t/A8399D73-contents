@@ -1,0 +1,519 @@
+---
+title: "Mobile AI Functionality: Final Analysis"
+subtitle: "Final analysis"
+author: Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS & Faizan Mufti
+date: "December 8, 2024"
+format: html
+theme: flatly
+toc: TRUE
+editor:
+  markdown:
+    wrap: 72
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+knitr::opts_chunk$set(
+    warning = FALSE,
+    message = FALSE,
+    fig.path = "figs/",
+    fig.width = 7.252,
+    fig.height = 4,
+    comment = "#>",
+    fig.retina = 3
+)
+
+# Load libraries here
+library(tidyverse)
+library(here)
+
+knitr::opts_chunk$set(
+  warning = FALSE,
+  message = FALSE,
+  comment = "#>",
+  fig.path = "figs/", # Folder where rendered plots are saved
+  fig.width = 7.252, # Default plot width
+  fig.height = 4, # Default plot height
+  fig.retina = 3 # For better plot resolution
+)
+
+# run code
+
+# load bar charts and tables
+load(here("objects", "clean-data.RData"))
+load(here("objects", "demographs.RData"))
+load(here("objects", "modeling.RData"))
+```
+
+# table and graph objects to move throughout report
+
+```{r}
+#| echo = FALSE
+
+# uncleaned summary
+summary_table
+
+# cleaned data
+age_cleaned
+
+gender_cleaned
+
+literate_cleaned
+
+gender_bar
+
+income_bar
+
+literacy_bar
+
+age_bar
+
+function_tbl
+
+race_tbl
+
+coef_summary
+
+
+```
+
+# Abstract
+
+# Introduction
+
+The product within this study is AI software technology on personal
+mobile phones. The purpose of this technology is to enhance a user’s
+experience with their personal device by enhancing its software
+intelligence and augmentation capabilities for tasks such as writing
+emails, generating ideas, managing notifications, performing tasks such
+as ride hailing, and much more. Figure 1 shows a high-level diagram of
+how the technology functions.
+
+![](images/fig1.png)
+
+The attributes of AI software that are being investigated in this study
+are price, functionality, and question limit. These attributes were
+selected they are each things that other entries in the space advertise
+to consumers themselves. These other companies are 1) Apple Siri with
+Apple Intelligence, 2) ChatGPT, and 3) Google Gemini. At time of
+writing, Apple Intelligence is in beta and not yet available to
+customers \[1\]. These three competitors offer entries into the
+marketplace with Apple Intelligence being a free offering to current
+Apple device owners that is intended to enhance the integrated
+software-hardware experience, ChatGPT is a monthly subscription Large
+Language Model (LLM) that operates in a web browser or within
+applications, and Gemini from Google has multiple subscription levels
+ranging from free as part of their OS a paid subscription on other
+services that they offer such as Gmail.
+
+# Survey Design
+
+## Eligibility Requirements
+
+The primary eligibility requirement for the survey was that respondents
+needed to be at least 18 years old, as reflected in the consent form.
+This requirement ensures that respondents are legally considered adults
+and capable of providing informed consent for participating in research.
+Additionally, participants were required to acknowledge their voluntary
+participation, which ensures ethical compliance in research studies. We
+also collected critical demographic information such as age, gender,
+income, race, and industry of employment, to understand the diversity of
+respondents and to control for these variables during analysis. These
+demographic questions help tailor insights to specific population
+segments and ensure the responses are relevant across various groups.
+
+## Educational Material Presented
+
+To ensure respondents were adequately informed before answering the
+conjoint questions, we provided a section called "Education
+Information." This included a detailed explanation of the key attributes
+of the AI software, such as Price, Functionality, and Question Limit.
+These attributes were broken down into simple terms so that respondents
+could understand the differences between the options. This educational
+material ensured that the respondents had the necessary context to make
+informed choices in the conjoint questions.
+
+## Attributes and Levels for Conjoint Choice Questions
+
+The conjoint survey aimed to understand preferences for a hypothetical
+AI-enabled smartphone service. The three main attributes selected were:
+
+**1. Price**: The amount you are willing to *pay per month* for the AI
+software service. Levels at \$5, \$10, and \$25.
+
+**2. Functionality**: The AI software can assist with or complete
+various tasks such as posting on social media, reading text messages,
+ordering food, making reservations, transcribing calls, and more.
+
+The functionality of the AI is categorized into three levels: Low,
+Medium, and High.
+
+-   *Low* functionality: Complete a task within *one* source (e.g., edit
+    grammar of an email draft)
+
+-   *Medium* functionality: Complete a task with up to *three* sources
+    (e.g., check calendar to schedule a video call via email)
+
+-   *High* functionality: Complete a task with access to *all* relevant
+    sources (i.e., cross-reference calendar, email, messages, and a
+    flight booking website to help book the best flight)
+
+**3. Question limit**: The number of questions or requests that you can
+ask the AI software *per day* (e.g., each input, such as "can you revise
+this email?" counts as a question). Levels at 50, 250, and 500 questions
+per day.
+
+These attributes and levels were chosen based on relevance to potential
+consumers of AI services and to capture trade-offs between cost and
+service functionality. Each question presented 3 alternatives (price,
+functionality, question limit combinations) for the respondent to choose
+from. There was a total of 8 choice questions per respondent to cover
+enough variability in preferences without overwhelming the participant.
+
+## **No-Choice Option**
+
+A "no-choice" option was not explicitly included in this survey. All
+respondents were required to choose among the provided alternatives in
+each conjoint question. The absence of a no-choice option was deliberate
+to force participants to make a trade-off among the options, ensuring
+that their preferences were captured more clearly.
+
+## Example Conjoint Question
+
+An example conjoint question from the survey would look like this:
+
+“If these were your only options, which AI-enabled smartphone software
+service would you choose?”
+
+1.  Price: \$10
+2.  Functionality: Low
+3.  Question Limit: 50
+
+The respondent would choose between several combinations of these
+attributes.
+
+Find the below figure 2 for the screenshot of one of the conjoint
+questions from the survey.
+
+![](images/conjoint_example.png)
+
+This design approach ensures that respondents are adequately prepared,
+the choice questions are relevant and balanced, and meaningful insights
+into preferences for AI-enabled smartphone services can be derived.
+
+## Changes in Survey from Pilot
+
+The only major change between the pilot survey and the final survey was
+to change the question limit value unlimited to 500. This was to allow
+the utility model to fit the question limit a continuous value rather
+that discrete.
+
+# Data Analysis
+
+## Sample description
+
+Sample Description The final survey involved a total of 221 respondents,
+with a potential of 1,326 conjoint question answers (6 questions per
+respondent). The target demographic of this study focused on smartphone
+users who rely on their devices for more than 50% of their daily tasks.
+Respondents for the final survey were sourced beyond the initial sample
+of classmates to ensure a broader representation within the defined
+target demographic.
+
+## Raw data summary
+
+Below shows a summary table of the survey response demographic and
+participant detail data (before any processing or cleaning).
+
+```{r, echo = FALSE}
+
+summary_table
+
+```
+
+<center>Table 1: Preprocessed respondent details</center>
+
+## Data Cleaning
+
+In the data cleaning process, several steps were taken to ensure that
+only valid and reliable responses were kept for further analysis. Before
+data cleaning, there were 221 responses and after cleaning, that came to
+181 responses with a total of 1,086 usable conjoint question answers
+that could be used for developing a model and performing analysis.
+Here's a detailed explanation of the filtering process applied:
+
+1.  **Initial Data Formatting and Time Calculation**: First, we computed
+    the total time each respondent took to complete the survey
+    (`time_total`) as well as the specific time spent on the conjoint
+    choice questions (`time_cbc_total`). This helped in identifying the
+    pacing of respondents and spotting potential anomalies.
+
+2.  **Removing Incomplete Responses**: We filtered out any respondents
+    who did not complete all six choice questions. If any `cbc_qX` field
+    was missing (`NA`), that respondent was excluded from the analysis.
+    This ensured that all data used in the analysis came from fully
+    completed surveys. After this step, the dataset was reduced to
+    retain only those respondents who answered all required questions.
+
+3.  **Removing Responses with Identical Answers**: Respondents who
+    selected the same alternative for all choice questions were flagged
+    and removed. The rationale behind this was to avoid keeping
+    responses where participants might have been disengaged or providing
+    careless answers (i.e., choosing the same option without thoughtful
+    consideration). We created a `cbc_all_same` variable to track this,
+    and after filtering out these respondents, we reduced the dataset
+    further to only include those with varied and potentially more
+    thoughtful answers.
+
+4.  **Filtering Based on Completion Time**: We examined the time each
+    respondent spent on the survey, particularly focusing on the total
+    time (`time_min_total`) and the time spent on choice questions
+    (`time_min_cbc`). Respondents who completed the survey too quickly
+    were identified by calculating the 10th percentile of total survey
+    completion time (`time_10`). Those who finished below this threshold
+    were likely to have rushed through the survey, so they were excluded
+    to maintain data quality. This helped in eliminating potentially
+    low-effort or careless responses that might distort the results.
+
+5.  **Summary of Acceptable vs. Rejected Responses**: After applying the
+    above filters, a certain number of responses were deemed acceptable,
+    while others were rejected based on the criteria:*Rejected
+    Responses*: Respondents who did not complete all questions, gave
+    identical answers, or finished the survey too quickly
+
+    • *Accepted Responses*: Those who provided complete answers,
+    exhibited variability in their responses, and took a reasonable
+    amount of time to finish the survey.
+
+    The exact numbers of acceptable and rejected responses can be
+    derived from the `nrow()` function used at various points in the
+    code, but overall, only high-quality responses were kept for further
+    analysis. The filtering processes, such as removing incomplete
+    surveys, excluding respondents who provided identical answers, and
+    filtering based on time, were essential to ensure data quality.
+    These criteria were selected to:
+
+    • Minimize the impact of low-effort or invalid responses
+
+    • Ensure that the retained data came from engaged respondents who
+    gave meaningful and thoughtful answers
+
+    • Improve the reliability and validity of the conjoint analysis
+    results by focusing on data from respondents who followed survey
+    instructions and took a reasonable amount of time to complete it
+
+By implementing these cleaning steps, we aimed to maintain the integrity
+of the data and ensure that the results would be based on high-quality
+responses.
+
+## Demographic summary
+
+Below is a breakdown of the demographic characteristics based on the
+cleaned, collected survey data:
+
+1.  **Age**: The most represented age group was 25-34, with 65
+    respondents.
+
+```{r}
+#| echo = FALSE
+age_bar
+```
+
+<center>Figure X: Respondent age</center>
+
+2.  **Gender**: Male respondents were the majority, comprising 106 of
+    the valid responses as shown in figure X.
+
+```{r}
+#| echo = FALSE
+gender_bar
+```
+
+<center>Figure X: Respondent Gender</center>
+
+3.  **Income**: The income bracket “\$25,000 to \$49,999” was the most
+    common, represented by 44 respondents as shown in figure 4.
+
+```{r}
+#| echo = FALSE
+income_bar
+```
+
+<center>Figure X: Respondent Income Level</center>
+
+4.  **Digital Literacy**: A majority of respondents rated their digital
+    literacy as “4,” with 73 respondents selecting this option as shown
+    in figure 5.
+
+```{r}
+#| echo = FALSE
+literacy_bar
+```
+
+<center>Figure 5: Respondent Digital Literacy</center>
+
+5.  **Job**: The “Other” category was the most reported, with 55
+    respondents.
+
+6.  **Functionality**: Nearly all respondents (e.g., \>90%) use their
+    phone for texting, emails, online shopping, social media, and
+    listening to music as shown in table 2 below.
+
+```{r}
+#| echo = FALSE
+function_tbl
+```
+
+<center>Table 2: Respondent mobile phone use cases</center>
+
+7.  Race: Around two-thirds of respondents identified as white; \~20% of
+    respondents identified as African American, and \~10% of respondents
+    identified as having two or more races as shown in table 3.
+
+```{r}
+#| echo = FALSE
+race_tbl
+```
+
+<center>Table 3: Respondent race</center>
+
+# Modeling
+
+In our baseline (i.e., simple) logit model, the utility $u_j$ for
+alternative $j$ is modeled as a linear combination of the attributes of
+the alternative. The mathematical representation of the utility function
+is:
+
+$$u_j = \beta_1 x_j^{\mathrm{Price}} + \beta_2 x_j^{\mathrm{QuestionLimit}} + \beta_3 \delta_j^{\mathrm{FunctionalityMedium}} + \beta_3 \delta_j^{\mathrm{FunctionalityHigh}}+ \varepsilon_j$$
+
+## Baseline Coefficient Interpretations
+
+1.  **Price**: The negative coefficient indicates that as the price of
+    an alternative increases, its utility decreases, making it less
+    likely to be chosen. For every one-unit increase in price, the
+    utility decreases by 0.188 units. This reflects consumer sensitivity
+    to cost, where higher prices reduce the attractiveness of an option.
+
+2.  **Question Limit**: The positive coefficient suggests that an
+    increase in the question limit enhances the utility of the
+    alternative. For every additional unit increase in question limit,
+    utility increases by 0.002 units. This implies that consumers value
+    having a higher question limit, associating it with greater
+    functionality or value.
+
+3.  **Functionality Medium**: This positive coefficient indicates that
+    alternatives with medium functionality provide an additional 1.517
+    units of utility compared to the baseline functionality (low
+    functionality). Consumers perceive medium functionality as a
+    meaningful improvement over low functionality.
+
+4.  **Functionality High**: This coefficient, larger than the
+    coefficient for medium functionality, indicates that alternatives
+    with high functionality provide an additional 2.534 units of utility
+    compared to the baseline functionality (low functionality). High
+    functionality is even more preferred than medium functionality, and
+    the larger coefficient reflects the strength of this preference.
+
+# FIX TABLE NAME
+
+The below table 2. Summary Table of simple logit model coefficient
+indicates the relative importance of each attribute in determining
+utility. The negative estimate for price (-0.188) shows that higher
+prices decrease utility significantly, while its small standard error
+(0.009) suggests precise estimation. The positive coefficient for
+question limit (0.002) reflects that higher limits increase utility,
+with strong statistical significance. Medium functionality (1.517) and
+high functionality (2.534) coefficients demonstrate that functionality
+is a major driver of utility, with high functionality being more
+impactful, and their standard errors show confidence in these estimates.
+
+### INSERT TABLE OUTPUT
+
+In addition to the baseline model, a mixed-logit and subgroup model was
+fit to the data. The mixed-logit model used log-normal distributions to
+model the price and question limit parameters as they are both
+continuous and non-negative values within the option space.
+
+The subgroup model used two subgroups divided by respondent age,
+excluding participants who did not share their age. The two subgroups
+used for age include: Younger, 18-44 years of age; Older, 45 years of
+age and above. The number of subgroups and specific group thresholds
+were determined based on sample sizes; two groups split at the
+\~45-year-old threshold provides two groups that have sufficient
+response levels and are close to balanced. With more survey respondents,
+additional group granularity could be possible.
+
+```{r, echo = FALSE}
+
+coef_summary
+
+```
+
+<center>
+
+Figure X: Model coefficient summary
+
+# Final Recommendations and Conclusions
+
+## Key Insights
+
+-   **Price Sensitivity**: Price remains the dominant factor influencing
+    consumer choice. A price point higher than \$15 results in
+    substantial losses in market share, as shown in the sensitivity
+    analysis.
+
+-   **Functionality**: High functionality is crucial for competing with
+    premium offerings like Google Gemini, which successfully balances
+    price and features.
+
+-   **Question Limit**: While a secondary driver, increasing the
+    question limit could enhance perceived value among heavy users.
+
+## Recommendations
+
+-   **Pricing Strategy**: Adjust the price of our product to \$10 to
+    maximize market share while remaining competitive.
+
+-   **Functionality Upgrade**: Invest in upgrading functionality to
+    High, allowing direct competition with Google Gemini in the premium
+    segment.
+
+-   **Question Limit Enhancement**: Increase the question limit to 500,
+    differentiating the product and appealing to specific segments.
+
+## Opportunities for Growth
+
+-   **Target Premium Users**: By offering high functionality at a
+    competitive price, our product can attract users willing to pay for
+    advanced features.
+
+-   **Bundling**: Integrating additional services or partnerships can
+    increase perceived value.
+
+-   **Marketing**: Highlight affordability and advanced functionality in
+    promotional campaigns.
+
+## Limitations and Uncertainties
+
+-   **Sample Representation**: Insights are derived from a specific
+    respondent pool, which may not fully represent diverse consumer
+    segments. Expanding the survey could improve generalizability.
+
+-   **Market Dynamics**: The analysis assumes static competitor
+    offerings, which may change due to innovation or new product
+    launches.
+
+-   **Attribute Scope**: Attributes like integration, privacy,
+    integration capabilities and reliability (brand trust) were not
+    considered but could influence adoption.
+
+-   **Stated vs. Actual Preferences**: Findings are based on survey data
+    and may not fully capture real-world purchasing behavior. Future
+    studies involving real-world trials could provide additional
+    validation.
+
+# Limitations
+
+# Appendix

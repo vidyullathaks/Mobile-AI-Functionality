@@ -1,0 +1,12 @@
+name: survey_final
+title: survey_final
+username: brycehuffman
+account: brycehuffman
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 13333777
+bundleId: 9359626
+url: https://brycehuffman.shinyapps.io/survey_final/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

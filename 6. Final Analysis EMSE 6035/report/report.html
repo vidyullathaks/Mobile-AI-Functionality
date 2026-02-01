@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS &amp; Faizan Mufti">
+<meta name="dcterms.date" content="2024-12-08">
+
+<title>Mobile AI Functionality: Final Analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="report_files/libs/quarto-html/quarto.js"></script>
+<script src="report_files/libs/quarto-html/popper.min.js"></script>
+<script src="report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="report_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="report_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#survey-design" id="toc-survey-design" class="nav-link" data-scroll-target="#survey-design">Survey Design</a>
+  <ul class="collapse">
+  <li><a href="#eligibility-requirements" id="toc-eligibility-requirements" class="nav-link" data-scroll-target="#eligibility-requirements">Eligibility Requirements</a></li>
+  <li><a href="#educational-material-presented" id="toc-educational-material-presented" class="nav-link" data-scroll-target="#educational-material-presented">Educational Material Presented</a></li>
+  <li><a href="#attributes-and-levels-for-conjoint-choice-questions" id="toc-attributes-and-levels-for-conjoint-choice-questions" class="nav-link" data-scroll-target="#attributes-and-levels-for-conjoint-choice-questions">Attributes and Levels for Conjoint Choice Questions</a></li>
+  <li><a href="#no-choice-option" id="toc-no-choice-option" class="nav-link" data-scroll-target="#no-choice-option"><strong>No-Choice Option</strong></a></li>
+  <li><a href="#example-conjoint-question" id="toc-example-conjoint-question" class="nav-link" data-scroll-target="#example-conjoint-question">Example Conjoint Question</a></li>
+  <li><a href="#changes-in-survey-from-pilot" id="toc-changes-in-survey-from-pilot" class="nav-link" data-scroll-target="#changes-in-survey-from-pilot">Changes in Survey from Pilot</a></li>
+  </ul></li>
+  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#sample-description" id="toc-sample-description" class="nav-link" data-scroll-target="#sample-description">Sample description</a></li>
+  <li><a href="#raw-data-summary" id="toc-raw-data-summary" class="nav-link" data-scroll-target="#raw-data-summary">Raw data summary</a></li>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a></li>
+  <li><a href="#demographic-summary" id="toc-demographic-summary" class="nav-link" data-scroll-target="#demographic-summary">Demographic summary</a></li>
+  </ul></li>
+  <li><a href="#modeling" id="toc-modeling" class="nav-link" data-scroll-target="#modeling">Modeling</a>
+  <ul class="collapse">
+  <li><a href="#baseline-coefficient-interpretations" id="toc-baseline-coefficient-interpretations" class="nav-link" data-scroll-target="#baseline-coefficient-interpretations">Baseline Coefficient Interpretations</a>
+  <ul class="collapse">
+  <li><a href="#willingness-to-pay" id="toc-willingness-to-pay" class="nav-link" data-scroll-target="#willingness-to-pay">Willingness to pay</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#market-simulation-and-scenarios" id="toc-market-simulation-and-scenarios" class="nav-link" data-scroll-target="#market-simulation-and-scenarios">Market Simulation and Scenarios</a>
+  <ul class="collapse">
+  <li><a href="#sensitivity-analysis" id="toc-sensitivity-analysis" class="nav-link" data-scroll-target="#sensitivity-analysis">Sensitivity Analysis</a>
+  <ul class="collapse">
+  <li><a href="#market-share-vs.-price" id="toc-market-share-vs.-price" class="nav-link" data-scroll-target="#market-share-vs.-price">Market Share vs.&nbsp;Price</a></li>
+  <li><a href="#tornado-plot-analysis" id="toc-tornado-plot-analysis" class="nav-link" data-scroll-target="#tornado-plot-analysis">Tornado Plot Analysis</a></li>
+  <li><a href="#recommendations" id="toc-recommendations" class="nav-link" data-scroll-target="#recommendations">Recommendations</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#final-recommendations-and-conclusions" id="toc-final-recommendations-and-conclusions" class="nav-link" data-scroll-target="#final-recommendations-and-conclusions">Final Recommendations and Conclusions</a>
+  <ul class="collapse">
+  <li><a href="#key-insights" id="toc-key-insights" class="nav-link" data-scroll-target="#key-insights">Key Insights</a></li>
+  <li><a href="#recommendations-1" id="toc-recommendations-1" class="nav-link" data-scroll-target="#recommendations-1">Recommendations</a></li>
+  <li><a href="#opportunities-for-growth" id="toc-opportunities-for-growth" class="nav-link" data-scroll-target="#opportunities-for-growth">Opportunities for Growth</a></li>
+  <li><a href="#limitations-and-uncertainties" id="toc-limitations-and-uncertainties" class="nav-link" data-scroll-target="#limitations-and-uncertainties">Limitations and Uncertainties</a></li>
+  </ul></li>
+  <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a>
+  <ul class="collapse">
+  <li><a href="#final-survey" id="toc-final-survey" class="nav-link" data-scroll-target="#final-survey">Final survey</a></li>
+  <li><a href="#attribution" id="toc-attribution" class="nav-link" data-scroll-target="#attribution">Attribution</a>
+  <ul class="collapse">
+  <li><a href="#attribution-1" id="toc-attribution-1" class="nav-link" data-scroll-target="#attribution-1"><strong>Attribution</strong></a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mobile AI Functionality: Final Analysis</h1>
+<p class="subtitle lead">Final analysis</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS &amp; Faizan Mufti </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 8, 2024</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract" class="level1">
+<h1>Abstract</h1>
+<p>This study focuses on a market analysis for a mobile AI software designed and intended for personal users. The analysis seeks to use survey data to generate a utility model for this software with the following attributes being studied: price, functionality, and question limit. The definition for price is the cost per month of the software, for functionality is how many different functions (texting, calendar, social media, ordering food, etc) the AI software is able to perform, and for question limit is the amount of requests that a user can make per day. The survey solicitation yielded around 200 initial responses; after processing and cleaning, the analysis had ~180 respondents. Through logit modelling, willingness to pay calculations, market competitor comparisons, and sensitivity analysis, our product is highly price sensitive in the market. Additionally, due to the prevalence of competitors that offer low cost and high functionality models, a robust product offering would be necessary to achieve a market share greater than 10-20%.</p>
+</section>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>The product within this study is AI software technology on personal mobile phones. The purpose of this technology is to enhance a user’s experience with their personal device by enhancing its software intelligence and augmentation capabilities for tasks such as writing emails, generating ideas, managing notifications, performing tasks such as ride hailing, and much more. Figure 1 shows a high-level diagram of how the technology functions.</p>
+<p><img src="images/fig1.png" class="img-fluid"></p>
+<center>
+Figure 1: AI mobile software diagram
+</center>
+<p>The attributes of AI software that are being investigated in this study are price, functionality, and question limit. These attributes were selected they are each things that other entries in the space advertise to consumers themselves. These other companies are 1) Apple Siri with Apple Intelligence, 2) ChatGPT, and 3) Google Gemini. At time of writing, Apple Intelligence is in beta and not yet available to customers [1]. These three competitors offer entries into the marketplace with Apple Intelligence being a free offering to current Apple device owners that is intended to enhance the integrated software-hardware experience, ChatGPT is a monthly subscription Large Language Model (LLM) that operates in a web browser or within applications, and Gemini from Google has multiple subscription levels ranging from free as part of their OS a paid subscription on other services that they offer such as Gmail.</p>
+</section>
+<section id="survey-design" class="level1">
+<h1>Survey Design</h1>
+<section id="eligibility-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="eligibility-requirements">Eligibility Requirements</h2>
+<p>The primary eligibility requirement for the survey was that respondents needed to be at least 18 years old, as reflected in the consent form. This requirement ensures that respondents are legally considered adults and capable of providing informed consent for participating in research. Additionally, participants were required to acknowledge their voluntary participation, which ensures ethical compliance in research studies. We also collected critical demographic information such as age, gender, income, race, and industry of employment, to understand the diversity of respondents and to control for these variables during analysis. These demographic questions help tailor insights to specific population segments and ensure the responses are relevant across various groups.</p>
+</section>
+<section id="educational-material-presented" class="level2">
+<h2 class="anchored" data-anchor-id="educational-material-presented">Educational Material Presented</h2>
+<p>To ensure respondents were adequately informed before answering the conjoint questions, we provided a section called “Education Information.” This included a detailed explanation of the key attributes of the AI software, such as Price, Functionality, and Question Limit. These attributes were broken down into simple terms so that respondents could understand the differences between the options. This educational material ensured that the respondents had the necessary context to make informed choices in the conjoint questions.</p>
+</section>
+<section id="attributes-and-levels-for-conjoint-choice-questions" class="level2">
+<h2 class="anchored" data-anchor-id="attributes-and-levels-for-conjoint-choice-questions">Attributes and Levels for Conjoint Choice Questions</h2>
+<p>The conjoint survey aimed to understand preferences for a hypothetical AI-enabled smartphone service. The three main attributes selected were:</p>
+<p><strong>1.&nbsp;Price</strong>: The amount you are willing to <em>pay per month</em> for the AI software service. Levels at $5, $10, and $25.</p>
+<p><strong>2.&nbsp;Functionality</strong>: The AI software can assist with or complete various tasks such as posting on social media, reading text messages, ordering food, making reservations, transcribing calls, and more.</p>
+<p>The functionality of the AI is categorized into three levels: Low, Medium, and High.</p>
+<ul>
+<li><p><em>Low</em> functionality: Complete a task within <em>one</em> source (e.g., edit grammar of an email draft)</p></li>
+<li><p><em>Medium</em> functionality: Complete a task with up to <em>three</em> sources (e.g., check calendar to schedule a video call via email)</p></li>
+<li><p><em>High</em> functionality: Complete a task with access to <em>all</em> relevant sources (i.e., cross-reference calendar, email, messages, and a flight booking website to help book the best flight)</p></li>
+</ul>
+<p><strong>3.&nbsp;Question limit</strong>: The number of questions or requests that you can ask the AI software <em>per day</em> (e.g., each input, such as “can you revise this email?” counts as a question). Levels at 50, 250, and 500 questions per day.</p>
+<p>These attributes and levels were chosen based on relevance to potential consumers of AI services and to capture trade-offs between cost and service functionality. Each question presented 3 alternatives (price, functionality, question limit combinations) for the respondent to choose from. There was a total of 8 choice questions per respondent to cover enough variability in preferences without overwhelming the participant.</p>
+</section>
+<section id="no-choice-option" class="level2">
+<h2 class="anchored" data-anchor-id="no-choice-option"><strong>No-Choice Option</strong></h2>
+<p>A “no-choice” option was not explicitly included in this survey. All respondents were required to choose among the provided alternatives in each conjoint question. The absence of a no-choice option was deliberate to force participants to make a trade-off among the options, ensuring that their preferences were captured more clearly.</p>
+</section>
+<section id="example-conjoint-question" class="level2">
+<h2 class="anchored" data-anchor-id="example-conjoint-question">Example Conjoint Question</h2>
+<p>An example conjoint question from the survey would look like this:</p>
+<p>“If these were your only options, which AI-enabled smartphone software service would you choose?”</p>
+<ol type="1">
+<li>Price: $10</li>
+<li>Functionality: Low</li>
+<li>Question Limit: 50</li>
+</ol>
+<p>The respondent would choose between several combinations of these attributes.</p>
+<p>Find the below figure 2 for the screenshot of one of the conjoint questions from the survey.</p>
+<p><img src="images/conjoint_example.png" class="img-fluid"></p>
+<center>
+Figure 2: Conjoint question example
+</center>
+<p>This design approach ensures that respondents are adequately prepared, the choice questions are relevant and balanced, and meaningful insights into preferences for AI-enabled smartphone services can be derived.</p>
+</section>
+<section id="changes-in-survey-from-pilot" class="level2">
+<h2 class="anchored" data-anchor-id="changes-in-survey-from-pilot">Changes in Survey from Pilot</h2>
+<p>The only major change between the pilot survey and the final survey was to change the question limit value unlimited to 500. This was to allow the utility model to fit the question limit a continuous value rather that discrete.</p>
+</section>
+</section>
+<section id="data-analysis" class="level1">
+<h1>Data Analysis</h1>
+<section id="sample-description" class="level2">
+<h2 class="anchored" data-anchor-id="sample-description">Sample description</h2>
+<p>The final survey involved a total of 221 respondents, with a potential of 1,326 conjoint question answers (6 questions per respondent). The target demographic of this study focused on smartphone users who rely on their devices for more than 50% of their daily tasks. Respondents for the final survey were sourced beyond the initial sample of classmates to ensure a broader representation within the defined target demographic.</p>
+</section>
+<section id="raw-data-summary" class="level2">
+<h2 class="anchored" data-anchor-id="raw-data-summary">Raw data summary</h2>
+<p>Below shows a summary table of the survey response demographic and participant detail data (before any processing or cleaning).</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Attribute</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total n</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"># of unique responses</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Most common response</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th"># of most common response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Age</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">25-34</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gender</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">male</td>
+<td style="text-align: right;">106</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Income</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">25k_to_49k</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Job</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">other</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Literate</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">73</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+<center>
+Table 1: Preprocessed respondent details
+</center>
+</section>
+<section id="data-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-cleaning">Data Cleaning</h2>
+<p>In the data cleaning process, several steps were taken to ensure that only valid and reliable responses were kept for further analysis. Before data cleaning, there were 221 responses and after cleaning, that came to 181 responses with a total of 1,086 usable conjoint question answers that could be used for developing a model and performing analysis. Here’s a detailed explanation of the filtering process applied:</p>
+<ol type="1">
+<li><p><strong>Initial Data Formatting and Time Calculation</strong>: First, we computed the total time each respondent took to complete the survey (<code>time_total</code>) as well as the specific time spent on the conjoint choice questions (<code>time_cbc_total</code>). This helped in identifying the pacing of respondents and spotting potential anomalies.</p></li>
+<li><p><strong>Removing Incomplete Responses</strong>: We filtered out any respondents who did not complete all six choice questions. If any <code>cbc_qX</code> field was missing (<code>NA</code>), that respondent was excluded from the analysis. This ensured that all data used in the analysis came from fully completed surveys. After this step, the dataset was reduced to retain only those respondents who answered all required questions.</p></li>
+<li><p><strong>Removing Responses with Identical Answers</strong>: Respondents who selected the same alternative for all choice questions were flagged and removed. The rationale behind this was to avoid keeping responses where participants might have been disengaged or providing careless answers (i.e., choosing the same option without thoughtful consideration). We created a <code>cbc_all_same</code> variable to track this, and after filtering out these respondents, we reduced the dataset further to only include those with varied and potentially more thoughtful answers.</p></li>
+<li><p><strong>Filtering Based on Completion Time</strong>: We examined the time each respondent spent on the survey, particularly focusing on the total time (<code>time_min_total</code>) and the time spent on choice questions (<code>time_min_cbc</code>). Respondents who completed the survey too quickly were identified by calculating the 10th percentile of total survey completion time (<code>time_10</code>). Those who finished below this threshold were likely to have rushed through the survey, so they were excluded to maintain data quality. This helped in eliminating potentially low-effort or careless responses that might distort the results.</p></li>
+<li><p><strong>Summary of Acceptable vs.&nbsp;Rejected Responses</strong>: After applying the above filters, a certain number of responses were deemed acceptable, while others were rejected based on the criteria:</p>
+<p>• <em>Rejected Responses</em>: Respondents who did not complete all questions, gave identical answers, or finished the survey too quickly</p>
+<p>• <em>Accepted Responses</em>: Those who provided complete answers, exhibited variability in their responses, and took a reasonable amount of time to finish the survey.</p>
+<p>The exact numbers of acceptable and rejected responses can be derived from the <code>nrow()</code> function used at various points in the code, but overall, only high-quality responses were kept for further analysis. The filtering processes, such as removing incomplete surveys, excluding respondents who provided identical answers, and filtering based on time, were essential to ensure data quality. These criteria were selected to:</p>
+<p>• Minimize the impact of low-effort or invalid responses</p>
+<p>• Ensure that the retained data came from engaged respondents who gave meaningful and thoughtful answers</p>
+<p>• Improve the reliability and validity of the conjoint analysis results by focusing on data from respondents who followed survey instructions and took a reasonable amount of time to complete it</p></li>
+</ol>
+<p>By implementing these cleaning steps, we aimed to maintain the integrity of the data and ensure that the results would be based on high-quality responses.</p>
+</section>
+<section id="demographic-summary" class="level2">
+<h2 class="anchored" data-anchor-id="demographic-summary">Demographic summary</h2>
+<p>Below is a breakdown of the demographic characteristics based on the cleaned, collected survey data:</p>
+<ol type="1">
+<li><strong>Age</strong>: The most represented age group was 25-34, with 65 respondents.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="figs/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="696"></p>
+</figure>
+</div>
+</div>
+</div>
+<center>
+Figure 3: Respondent age
+</center>
+<ol start="2" type="1">
+<li><strong>Gender</strong>: Male respondents were the majority, comprising 106 of the valid responses as shown in figure 4.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="figs/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="696"></p>
+</figure>
+</div>
+</div>
+</div>
+<center>
+Figure 4: Respondent Gender
+</center>
+<ol start="3" type="1">
+<li><strong>Income</strong>: The income bracket “$25,000 to $49,999” was the most common, represented by 44 respondents as shown in figure 5.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="figs/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="696"></p>
+</figure>
+</div>
+</div>
+</div>
+<center>
+Figure 5: Respondent Income Level
+</center>
+<ol start="4" type="1">
+<li><strong>Digital Literacy</strong>: A majority of respondents rated their digital literacy as “4,” with 73 respondents selecting this option as shown in figure 6. A higher score indicates a higher self-reported digital literacy.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="figs/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="696"></p>
+</figure>
+</div>
+</div>
+</div>
+<center>
+Figure 6: Respondent Digital Literacy
+</center>
+<ol start="5" type="1">
+<li><strong>Functionality</strong>: Nearly all respondents (e.g., &gt;90%) use their phone for texting, emails, online shopping, social media, and listening to music as shown in table 2 below.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Function</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Percent of total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Text messaging</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">97</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Online shopping</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">97</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Email</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Browsing social media</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Listening to music</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Voice calling</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ordering food delivery</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Managing your calendar</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Requesting rides</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Productivity</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">61</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+<center>
+Table 2: Respondent mobile phone use cases
+</center>
+<ol start="6" type="1">
+<li><strong>Race</strong>: Around two-thirds of respondents identified as white; ~20% of respondents identified as African American, and ~10% of respondents identified as having two or more races as shown in table 3.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Race</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Percent of total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">White</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">African Amerian</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hispanic / Latino</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Asian</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Two or more</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">American Indian / Alaska Native</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Native Hawaiian / Pacific Islander</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+<center>
+Table 3: Respondent race
+</center>
+</section>
+</section>
+<section id="modeling" class="level1">
+<h1>Modeling</h1>
+<p>In our baseline (i.e., simple) logit model, the utility <span class="math inline">\(u_j\)</span> for alternative <span class="math inline">\(j\)</span> is modeled as a linear combination of the attributes of the alternative. The mathematical representation of the utility function is:</p>
+<p><span class="math display">\[u_j = \beta_1 x_j^{\mathrm{Price}} + \beta_2 x_j^{\mathrm{QuestionLimit}} + \beta_3 \delta_j^{\mathrm{FunctionalityMedium}} + \beta_3 \delta_j^{\mathrm{FunctionalityHigh}}+ \varepsilon_j\]</span></p>
+<section id="baseline-coefficient-interpretations" class="level2">
+<h2 class="anchored" data-anchor-id="baseline-coefficient-interpretations">Baseline Coefficient Interpretations</h2>
+<ol type="1">
+<li><p><strong>Price</strong>: The negative coefficient indicates that as the price of an alternative increases, its utility decreases, making it less likely to be chosen. For every one-unit increase in price, the utility decreases by 0.188 units. This reflects consumer sensitivity to cost, where higher prices reduce the attractiveness of an option.</p></li>
+<li><p><strong>Question Limit</strong>: The positive coefficient suggests that an increase in the question limit enhances the utility of the alternative. For every additional unit increase in question limit, utility increases by 0.002 units. This implies that consumers value having a higher question limit, associating it with greater functionality or value.</p></li>
+<li><p><strong>Functionality Medium</strong>: This positive coefficient indicates that alternatives with medium functionality provide an additional 1.517 units of utility compared to the baseline functionality (low functionality). Consumers perceive medium functionality as a meaningful improvement over low functionality.</p></li>
+<li><p><strong>Functionality High</strong>: This coefficient, larger than the coefficient for medium functionality, indicates that alternatives with high functionality provide an additional 2.534 units of utility compared to the baseline functionality (low functionality). High functionality is even more preferred than medium functionality, and the larger coefficient reflects the strength of this preference.</p></li>
+</ol>
+<p>The summary figure below (Figure 7) of simple logit model coefficient indicates the relative importance of each attribute in determining utility. The negative estimate for price (-0.188) shows that higher prices decrease utility significantly, while its small standard error (0.009) suggests precise estimation. The positive coefficient for question limit (0.002) reflects that higher limits increase utility, with strong statistical significance. Medium functionality (1.517) and high functionality (2.534) coefficients demonstrate that functionality is a major driver of utility, with high functionality being more impactful, and their standard errors show confidence in these estimates.</p>
+<p><img src="figs/coefs_output.png" class="img-fluid"></p>
+<center>
+Figure 7: Summary table of simple utility coefficient estimates with standard errors
+</center>
+<p>In addition to the baseline model, a mixed-logit and subgroup model was fit to the data. The mixed-logit model used log-normal distributions to model the price and question limit parameters as they are both continuous and non-negative values within the option space. The coefficient summary for all models is shown below in Table 4.</p>
+<p>The subgroup model used two subgroups divided by respondent age, excluding participants who did not share their age. The two subgroups used for age include: Younger, 18-44 years of age; Older, 45 years of age and above. The number of subgroups and specific group thresholds were determined based on sample sizes; two groups split at the ~45-year-old threshold provides two groups that have sufficient response levels and are close to balanced. With more survey respondents, additional group granularity could be possible.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Parameter</td>
+<td style="text-align: left;">Simple Logit</td>
+<td style="text-align: left;">Sub-group Logit</td>
+<td style="text-align: left;">Mixed Logit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">price</td>
+<td style="text-align: left;">-0.188</td>
+<td style="text-align: left;">-0.180</td>
+<td style="text-align: left;">-15.768</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">question_limit</td>
+<td style="text-align: left;">0.002</td>
+<td style="text-align: left;">0.002</td>
+<td style="text-align: left;">-6.661</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">functionality_medium</td>
+<td style="text-align: left;">1.517</td>
+<td style="text-align: left;">1.608</td>
+<td style="text-align: left;">1.121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">functionality_high</td>
+<td style="text-align: left;">2.534</td>
+<td style="text-align: left;">2.687</td>
+<td style="text-align: left;">1.790</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">price_Older</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-0.028</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">question_limit_Older</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-0.001</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">functionality_medium_Older</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-0.264</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">functionality_high_Older</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-0.473</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sd_price</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-0.438</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sd_question_limit</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">0.096</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+<center>
+Table 4: Summary table of utility coefficient estimates
+</center>
+<section id="willingness-to-pay" class="level3">
+<h3 class="anchored" data-anchor-id="willingness-to-pay">Willingness to pay</h3>
+<p>Figure 8 demonstrates clear and significant preferences for the evaluated attributes. The “Question Limit” attribute shows a strong positive linear trend in WTP, indicating that consumers are willing to pay more as the question limit increases. The relatively narrow confidence intervals confirm the consistency and reliability of this preference. Similarly, the “Functionality” attribute displays a clear differentiation, with WTP increasing markedly from “Low” to “High.” The distinct confidence intervals across levels highlight the importance of functionality as a driver of consumer choice. Overall, the Simple Logit Model identifies both question limit and functionality as key attributes influencing consumer preferences, with relatively low uncertainty compared to other models.</p>
+<p><img src="figs/SimLogit.png" class="img-fluid"></p>
+<center>
+Figure 8: Simple Model of WTP for Question Limit and Functionality Attributes
+</center>
+<p>Figure 9 reveals significant consumer heterogeneity and overall weak preferences for the examined attributes. For the “Question Limit” attribute, the WTP remains close to $0 across the range of attribute levels, with wide confidence intervals indicating substantial uncertainty. This suggests that the question limit is not a significant factor influencing consumer choices. For the “Functionality” attribute, WTP slightly increases as the levels progress from “Low” to “High.” However, overlapping confidence intervals imply minimal differentiation between levels, highlighting its limited impact. Figure 10 further emphasizes the substantial variability in preferences among consumers. The wide intervals reflect high uncertainty and variability in WTP, underscoring the diverse nature of consumer preferences.</p>
+<p><img src="figs/MixedLogit_2.png" class="img-fluid"></p>
+<center>
+Figure 9: Mixed Logit Model of WTP for Question Limit and Functionality Attributes
+</center>
+<p><img src="figs/mix_sd.png" class="img-fluid"></p>
+<center>
+Figure 10: Mixed Logit Model S.D of WTP for Question Limit Attributes
+</center>
+<p>Figure 11 highlights the importance of both attributes, though with slightly greater uncertainty compared to the Simple Logit Model. For the “Question Limit” attribute, WTP shows a consistent upward trend, suggesting that consumers are willing to pay more for increased limits. However, the wider confidence intervals indicate greater variability in preferences among different sub-groups. The “Functionality” attribute continues to demonstrate a positive relationship with WTP, as higher levels of functionality correspond to increased WTP. Confidence intervals for functionality levels remain distinct, emphasizing its strong influence on consumer choice. This model reinforces the relevance of both attributes while accounting for variations across sub-groups.</p>
+<p><img src="figs/Sub_Logit.png" class="img-fluid"></p>
+<center>
+Figure 11: Sub-group Logit Model of WTP for Question Limit and Functionality Attributes
+</center>
+<p>Figure 12 indicates a different preference pattern compared to the general models. For the “Question Limit” attribute, WTP shows a slight decline, and the confidence intervals are wide and overlap zero, suggesting that question limit is not a significant factor for this group. For the “Functionality” attribute, WTP increases across levels, indicating that higher functionality is valued. However, the confidence intervals are much wider than in other models, highlighting substantial variability in preferences within the older demographic. This model suggests that while functionality remains an important attribute, it may require tailored approaches to address the high variability in preferences among older consumers.</p>
+<p><img src="figs/Sub_Older_Logit.png" class="img-fluid"></p>
+<center>
+Figure 12: Sub-group Logit Model (Older Population) of WTP for Question Limit and Functionality Attributes
+</center>
+<p>The WTP graphs use different types of visualizations because they are tailored to the nature of the data and the insights each model aims to highlight. Line plots are used for continuous attributes like “Question Limit” to show trends across a range, while bar or point plots are better suited for categorical attributes like “Functionality,” allowing for easy comparison across discrete levels. Standard deviation graphs are included in mixed logit models to emphasize variability in preferences among consumers, highlighting heterogeneity. Sub-group graphs, such as those for older populations, are used to focus on specific demographic differences. Each type of graph is chosen to clearly and effectively communicate the results based on the type of attribute, the model being analyzed, and the target audience’s need for understanding.</p>
+<p>The results from the sub-group logit models, especially for the older population as shown in Figure 12, are unexpected and hard to interpret. For the “Question Limit” attribute, WTP slightly decreases, and the wide, overlapping confidence intervals suggest no clear preference. For the “Functionality” attribute, WTP increases across levels, but the very wide confidence intervals show a lot of uncertainty. These results might be caused by a small sample size for the older population, making the estimates less reliable. There could also be a lack of variation in the responses, making it hard for the model to find clear patterns. Additionally, older individuals may have unique preferences or biases that were not fully captured in the model. Finally, issues with data quality, like inconsistent answer, could also play a role. These unusual results suggest the need to review the data and model to better understand what caused them.</p>
+</section>
+</section>
+</section>
+<section id="market-simulation-and-scenarios" class="level1">
+<h1>Market Simulation and Scenarios</h1>
+<p>The simulated market scenario evaluates the competitive positioning of four AI-enabled products: Apple Siri, ChatGPT, Google Gemini, and Our Product. These products are assessed based on three critical attributes: Price, Functionality, and Question Limit, reflecting key consumer decision-making factors for AI services. The input values for the simulation were carefully chosen based on official documentation, publicly available data, and reasonable assumptions where direct information was unavailable.</p>
+<ul>
+<li><strong>Price</strong>: Apple Siri: $0; ChatGPT: $19.99; Google Gemini: $19.99; Our Product: $15. These prices were validated against official sources to ensure accuracy ([1], [2], [3]).</li>
+</ul>
+<!-- -->
+<ul>
+<li><p><strong>Functionality</strong>: Apple Siri was assigned “low functionality” (functionality_medium = 0, functionality_high = 0), ChatGPT was assigned “medium functionality” (functionality_medium = 1, functionality_high = 0), and Google Gemini was assigned “high functionality” (functionality_medium = 0, functionality_high = 1). These assignments are based on the documented capabilities of each product ([1], [2], [3]).</p></li>
+<li><p><strong>Question Limit</strong>s: Apple Siri was assigned a conservative 50 questions/day to reflect its free nature. ChatGPT and Our Product were assigned 250 questions/day, aligning with ChatGPT’s Plus plan. Google Gemini was assigned a higher limit of 500, reflecting its enterprise-oriented design and enhanced capabilities ([2], [3]).</p></li>
+</ul>
+<p><img src="figs/marketci.png" class="img-fluid"></p>
+<center>
+Figure 13: Simulated Market Shares with 95% Confidence Intervals
+</center>
+<p>Insights from Figure 13:</p>
+<ul>
+<li>Apple Siri: Captures the highest market share (54%) due to its free pricing model, despite low functionality</li>
+<li>Google Gemini: Secures 26% of the market due to its premium features, appealing to advanced users despite its higher price.</li>
+<li>ChatGPT: Achieves 9% market share, reflecting its medium functionality and subscription price.</li>
+<li>Our Product: Captures 11% of the market, indicating opportunities for improvement in pricing and functionality.</li>
+</ul>
+<p>Opportunities for Increasing Demand Key drivers for enhancing adoption include:</p>
+<ol type="1">
+<li><p>Price Sensitivity: Apple Siri and Google Gemini demonstrate the importance of competitive pricing. Reducing Our Product’s price to $10 could significantly boost its market share.</p></li>
+<li><p>Functionality Upgrades: Enhancing functionality from “Medium” to “High” would position Our Product more competitively against Google Gemini.</p></li>
+<li><p>Question Limit Expansion: Increasing the question limit to 500 could appeal to niche segments seeking higher usage flexibility, though its impact is less significant compared to price and functionality.</p></li>
+</ol>
+<section id="sensitivity-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-analysis">Sensitivity Analysis</h2>
+<section id="market-share-vs.-price" class="level3">
+<h3 class="anchored" data-anchor-id="market-share-vs.-price">Market Share vs.&nbsp;Price</h3>
+<p>Figure 14 highlights the sensitivity of Our Product’s market share to price changes. At $10, it captures 28% of the market, whereas at $20, market share drops below 10%, emphasizing the importance of competitive pricing.</p>
+<p><img src="figs/pricesensitivity.png" class="img-fluid"></p>
+<center>
+Figure 14: Sensitivity of Market Share to Price Changes
+</center>
+</section>
+<section id="tornado-plot-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="tornado-plot-analysis">Tornado Plot Analysis</h3>
+<p>Figure 14 provides a detailed view of how variations in price, functionality, and question limits influence market share:</p>
+<ul>
+<li><p><strong>Price</strong>: Exerts the greatest impact, with market share varying from 20% to 45%</p></li>
+<li><p><strong>Functionality</strong> (Medium to High): Results in a notable increase, ranging from 12% to 32%</p></li>
+<li><p><strong>Question Limit</strong> (250 to 500): Provides a smaller but measurable impact, ranging from 10% to 28%.</p></li>
+</ul>
+<p><img src="figs/tornado.png" class="img-fluid"></p>
+<center>
+Figure 14: Tornado Plot of Sensitivity to Product Attributes
+</center>
+</section>
+<section id="recommendations" class="level3">
+<h3 class="anchored" data-anchor-id="recommendations">Recommendations</h3>
+<ol type="1">
+<li><p><strong>Pricing Strategy</strong>: Reduce the price to $10 to achieve a 28% market share, making Our Product competitive with ChatGPT.</p></li>
+<li><p><strong>Functionality Enhancement</strong>: Invest in upgrading functionality to High to directly compete with Google Gemini.</p></li>
+<li><p><strong>Question Limit Increase</strong>: Extend the question limit to 500 to cater to heavy users and differentiate the product.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="final-recommendations-and-conclusions" class="level1">
+<h1>Final Recommendations and Conclusions</h1>
+<section id="key-insights" class="level2">
+<h2 class="anchored" data-anchor-id="key-insights">Key Insights</h2>
+<ul>
+<li><p><strong>Price Sensitivity</strong>: Price remains the dominant factor influencing consumer choice. A price point higher than $15 results in substantial losses in market share, as shown in the sensitivity analysis.</p></li>
+<li><p><strong>Functionality</strong>: High functionality is crucial for competing with premium offerings like Google Gemini, which successfully balances price and features.</p></li>
+<li><p><strong>Question Limit</strong>: While a secondary driver, increasing the question limit could enhance perceived value among heavy users.</p></li>
+</ul>
+</section>
+<section id="recommendations-1" class="level2">
+<h2 class="anchored" data-anchor-id="recommendations-1">Recommendations</h2>
+<ul>
+<li><p><strong>Pricing Strategy</strong>: Adjust the price of our product to $10 to maximize market share while remaining competitive.</p></li>
+<li><p><strong>Functionality Upgrade</strong>: Invest in upgrading functionality to High, allowing direct competition with Google Gemini in the premium segment.</p></li>
+<li><p><strong>Question Limit Enhancement</strong>: Increase the question limit to 500, differentiating the product and appealing to specific segments.</p></li>
+</ul>
+</section>
+<section id="opportunities-for-growth" class="level2">
+<h2 class="anchored" data-anchor-id="opportunities-for-growth">Opportunities for Growth</h2>
+<ul>
+<li><p><strong>Target Premium Users</strong>: By offering high functionality at a competitive price, our product can attract users willing to pay for advanced features.</p></li>
+<li><p><strong>Bundling</strong>: Integrating additional services or partnerships can increase perceived value.</p></li>
+<li><p><strong>Marketing</strong>: Highlight affordability and advanced functionality in promotional campaigns.</p></li>
+</ul>
+</section>
+<section id="limitations-and-uncertainties" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-uncertainties">Limitations and Uncertainties</h2>
+<ul>
+<li><p><strong>Sample Representation</strong>: Insights are derived from a specific respondent pool, which may not fully represent diverse consumer segments. Expanding the survey could improve generalizability.</p></li>
+<li><p><strong>Market Dynamics</strong>: The analysis assumes static competitor offerings, which may change due to innovation or new product launches.</p></li>
+<li><p><strong>Attribute Scope</strong>: Attributes like integration, privacy, integration capabilities and reliability (brand trust) were not considered but could influence adoption.</p></li>
+<li><p><strong>Stated vs.&nbsp;Actual Preferences</strong>: Findings are based on survey data and may not fully capture real-world purchasing behavior. Future studies involving real-world trials could provide additional validation.</p></li>
+</ul>
+</section>
+</section>
+<section id="appendix" class="level1">
+<h1>Appendix</h1>
+<section id="final-survey" class="level2">
+<h2 class="anchored" data-anchor-id="final-survey">Final survey</h2>
+<p>The snapshot below shows the final survey that was fielded and completed by respondents. The choice conjoint questions that do not populate follow the form described and shown above.</p>
+
+
+
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti">
+<meta name="dcterms.date" content="2024-11-17">
+
+<title>Mobile AI Functionality: Final Survey</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="survey_files/libs/clipboard/clipboard.min.js"></script>
+<script src="survey_files/libs/quarto-html/quarto.js"></script>
+<script src="survey_files/libs/quarto-html/popper.min.js"></script>
+<script src="survey_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="survey_files/libs/quarto-html/anchor.min.js"></script>
+<link href="survey_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="survey_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="survey_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="survey_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="survey_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+
+
+
+
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mobile AI Functionality: Final Survey</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 17, 2024</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="welcome" class="level2 sd-page">
+<h2 class="anchored" data-anchor-id="welcome">Welcome</h2>
+<p>Welcome and thank you for taking our survey. We are a student group from The George Washington University, and we are interested in what would make having an <strong>AI software service on your smartphone</strong> desirable to you.</p>
+<center>
+<img src="images/gw_primary_2c_0.png" class="img-fluid" width="145">
+</center>
+<div class="cell">
+<div class="cell-output-display">
+<div data-next-page="consent" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+<section id="consent" class="level2 sd-page">
+<h2 class="anchored" data-anchor-id="consent">Consent</h2>
+<p>This survey is being conducted by students at The George Washington University. We will not be collecting any identifying data, such as your name or address. The entire survey will take approximately 10 to 15 minutes to complete. Your participation is voluntary, and you may stop the survey at any time.</p>
+<p>By taking this survey, I acknowledge that I am at least 18 years of age. I also acknowledge that my participation in this survey is voluntary and that I may withdraw at any time.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-consent_understand" data-question-id="consent_understand" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('consent_understand_interacted', true, {priority: 'event'});">
+<div id="consent_understand" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="consent_understand-label">
+<label class="control-label" id="consent_understand-label" for="consent_understand"><p>I have read and understand the above information.</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="consent_understand" value="yes">
+<span>Yes</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="consent_understand" value="no">
+<span>No</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="education" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+<div id="education" class="sd-page">
+<section id="education-information" class="level2">
+<h2 class="anchored" data-anchor-id="education-information">Education information</h2>
+<p><strong>1.&nbsp;Price</strong>: The amount you are willing to <em>pay per month</em> for the AI software service.</p>
+<p><strong>2.&nbsp;Functionality</strong>: The AI software can assist with or complete various tasks such as posting on social media, reading text messages, ordering food, making reservations, transcribing calls, and more.</p>
+<p>The functionality of the AI is categorized into three levels: Low, Medium, and High.</p>
+<ul>
+<li><p><em>Low</em> functionality: Complete a task within <em>one</em> source (e.g., edit grammar of an email draft)</p></li>
+<li><p><em>Medium</em> functionality: Complete a task with up to <em>three</em> sources (e.g., check calendar to schedule a video call via email)</p></li>
+<li><p><em>High</em> functionality: Complete a task with access to <em>all</em> relevant sources (i.e., cross-reference calendar, email, messages, and a flight booking website to help book the best flight)</p></li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If a task requires multiple sources, the AI tool will be able to seamlessly work between each.</p>
+</div>
+</div>
+<p><strong>3.&nbsp;Question limit</strong>: The number of questions or requests that you can ask the AI software <em>per day</em> (e.g., each input, such as “can you revise this email?” counts as a question)</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-next-page="cbc_practice" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_practice" class="sd-page">
+<section id="choice-practice" class="level2">
+<h2 class="anchored" data-anchor-id="choice-practice">Choice Practice</h2>
+<p>We’ll now begin the choice questions. For each question below, please choose the option you would most prefer.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-conjoint_price" data-question-id="conjoint_price" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('conjoint_price_interacted', true, {priority: 'event'});">
+<div id="conjoint_price" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="conjoint_price-label">
+<label class="control-label" id="conjoint_price-label" for="conjoint_price"><p>If these were your only options, which AI-enabled smartphone software service would you choose?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_price" value="low">
+<span>$5 per month</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_price" value="medium">
+<span>$25 per month</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_price" value="high">
+<span>$50 per month</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-conjoint_functionality" data-question-id="conjoint_functionality" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('conjoint_functionality_interacted', true, {priority: 'event'});">
+<div id="conjoint_functionality" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="conjoint_functionality-label">
+<label class="control-label" id="conjoint_functionality-label" for="conjoint_functionality"><p>If these were your only options, which AI-enabled smartphone software service would you choose?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_functionality" value="low">
+<span>Ability to complete a task within one source</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_functionality" value="medium">
+<span>Ability to complete a task with up to three sources</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_functionality" value="high">
+<span>Ability to complete a task with all relevant sources</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-conjoint_question_limit" data-question-id="conjoint_question_limit" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('conjoint_question_limit_interacted', true, {priority: 'event'});">
+<div id="conjoint_question_limit" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="conjoint_question_limit-label">
+<label class="control-label" id="conjoint_question_limit-label" for="conjoint_question_limit"><p>If these were your only options, which AI-enabled smartphone software service would you choose?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_question_limit" value="low">
+<span>Can ask up to 50 questions per day</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_question_limit" value="medium">
+<span>Can ask up to 250 questions per day</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="conjoint_question_limit" value="high">
+<span>Can ask up to 500 questions per day</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_intro" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_intro" class="sd-page">
+<section id="choice-question-intro" class="level1">
+<h1>Choice Question Intro</h1>
+<p>Great work!</p>
+<p>We will now show you 6 sets of choice questions. Please select the option you would most prefer.</p>
+<p>Click the <strong>next</strong> button to begin.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-next-page="cbc_q1" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q1" class="sd-page">
+<section id="question-1" class="level1">
+<h1>Question 1</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q1" data-question-id="cbc_q1" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q1_interacted', true, {priority: 'event'});">
+<div id="cbc_q1" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q2" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q2" class="sd-page">
+<section id="question-2" class="level1">
+<h1>Question 2</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q2" data-question-id="cbc_q2" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q2_interacted', true, {priority: 'event'});">
+<div id="cbc_q2" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q3" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q3" class="sd-page">
+<section id="question-3" class="level1">
+<h1>Question 3</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q3" data-question-id="cbc_q3" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q3_interacted', true, {priority: 'event'});">
+<div id="cbc_q3" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q4" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q4" class="sd-page">
+<section id="question-4" class="level1">
+<h1>Question 4</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q4" data-question-id="cbc_q4" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q4_interacted', true, {priority: 'event'});">
+<div id="cbc_q4" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q5" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q5" class="sd-page">
+<section id="question-5" class="level1">
+<h1>Question 5</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q5" data-question-id="cbc_q5" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q5_interacted', true, {priority: 'event'});">
+<div id="cbc_q5" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="cbc_q6" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="cbc_q6" class="sd-page">
+<section id="question-6" class="level1">
+<h1>Question 6</h1>
+<div class="cell">
+<div class="cell-output-display no-overflow-x">
+<div id="container-cbc_q6" data-question-id="cbc_q6" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('cbc_q6_interacted', true, {priority: 'event'});">
+<div id="cbc_q6" class="shiny-html-output"></div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="critical_respondent" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="critical_respondent" class="sd-page">
+<section id="demographic-information" class="level2">
+<h2 class="anchored" data-anchor-id="demographic-information">Demographic information</h2>
+<p>Awesome, thank you for completing the choice questions!</p>
+<p>Now, please fill out the demographic questions below.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-age" data-question-id="age" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('age_interacted', true, {priority: 'event'});">
+<div id="age" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="age-label">
+<label class="control-label" id="age-label" for="age"><p>What is your age range? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="age" value="18-24">
+<span>18-24</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="25-34">
+<span>25-34</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="35-44">
+<span>35-44</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="45-54">
+<span>45-54</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="55-64">
+<span>55-64</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="65_and_above">
+<span>65 and above</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="age" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-gender" data-question-id="gender" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('gender_interacted', true, {priority: 'event'});">
+<div id="gender" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="gender-label">
+<label class="control-label" id="gender-label" for="gender"><p>What is your current gender identity? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="male">
+<span>Male</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="Female">
+<span>Female</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="non-binary">
+<span>Non-binary</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="other">
+<span>Other</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="gender" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-gender_other" data-question-id="gender_other" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('gender_other_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="gender_other-label" for="gender_other"><p>Please specify your current gender identity:</p>
+</label>
+<input id="gender_other" type="text" class="shiny-input-text form-control" value="">
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-income" data-question-id="income" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('income_interacted', true, {priority: 'event'});">
+<div id="income" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="income-label">
+<label class="control-label" id="income-label" for="income"><p>What is your income level? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="income" value="less_than_10k">
+<span>Less than $10,000</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="10k_to_24k">
+<span>$10,000 to $24,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="25k_to_49k">
+<span>$25,000 to $49,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="50k_to_74k">
+<span>$50,000 to $74,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="75k_to_99k">
+<span>$75,000 to $99,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="100k_to_14k">
+<span>$100,000 to $149,999</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="150k_or_more">
+<span>$150,000 or more</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="income" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-race" data-question-id="race" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('race_interacted', true, {priority: 'event'});">
+<div id="race" class="form-group shiny-input-checkboxgroup shiny-input-container" role="group" aria-labelledby="race-label">
+<label class="control-label" id="race-label" for="race"><p>I identify my race as (select all that apply):</p>
+</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="white">
+<span>White</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="african_american">
+<span>African American</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="asian">
+<span>Asian</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="hispanic/latino">
+<span>Hispanic/Latino</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="american indian/alaska native">
+<span>American Indian/Alaska Native</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="native hawaiian/pacific_islander">
+<span>Native Hawaiian/Pacific Islander</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="race" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-job" data-question-id="job" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('job_interacted', true, {priority: 'event'});">
+<div id="job" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="job-label">
+<label class="control-label" id="job-label" for="job"><p>In which industry do you work? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="job" value="agriculture">
+<span>Agriculture</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="Data_Processing">
+<span>Data Processing</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="defense">
+<span>Defense</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="education">
+<span>Education</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="entertainment">
+<span>Entertainment</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="finance">
+<span>Finance</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="food_services">
+<span>Food Services</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="health_care">
+<span>Health Care</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="hotel_services">
+<span>Hotel Services</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="it">
+<span>IT</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="legal">
+<span>Legal</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="marketing">
+<span>Marketing</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="professional_services">
+<span>Professional Services</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="utilities">
+<span>Utilities</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="other">
+<span>Other</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="job" value="prefer_not_to_say">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-job_other" data-question-id="job_other" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('job_other_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="job_other-label" for="job_other"><p>Please specify your current industry:</p>
+</label>
+<input id="job_other" type="text" class="shiny-input-text form-control" value="">
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="other_questions" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="other_questions" class="sd-page">
+<section id="other-questions" class="level2">
+<h2 class="anchored" data-anchor-id="other-questions">Other questions</h2>
+<p>Almost there! Please complete the last few questions below to finish the survey.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="container-literate" data-question-id="literate" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('literate_interacted', true, {priority: 'event'});">
+<div id="literate" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="literate-label">
+<label class="control-label" id="literate-label" for="literate"><p>On a scale from 1-5, how digitally literate would you describe yourself? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="1 [few_digital_skills]">
+<span>1 [Few digital skills]</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="2">
+<span>2</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="3">
+<span>3</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="4">
+<span>4</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="literate" value="5 [advanced_digital_user]">
+<span>5 [Advanced digital user]</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-smartphone" data-question-id="smartphone" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('smartphone_interacted', true, {priority: 'event'});">
+<div id="smartphone" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="smartphone-label">
+<label class="control-label" id="smartphone-label" for="smartphone"><p>Who makes your current smartphone? [select one]</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="apple">
+<span>Apple</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="google">
+<span>Google</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="samsung">
+<span>Samsung</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="huawei">
+<span>Huawei</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="other">
+<span>Other</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="smartphone" value="unsure">
+<span>Unsure</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-smartphone_other" data-question-id="smartphone_other" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('smartphone_other_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="smartphone_other-label" for="smartphone_other"><p>Please specify who makes your current smartphone:</p>
+</label>
+<input id="smartphone_other" type="text" class="shiny-input-text form-control" value="">
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-function" data-question-id="function" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('function_interacted', true, {priority: 'event'});">
+<div id="function" class="form-group shiny-input-checkboxgroup shiny-input-container" role="group" aria-labelledby="function-label">
+<label class="control-label" id="function-label" for="function"><p>Which of the following functions of your smartphone do you use? [select all that apply]</p>
+</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="voice_calling">
+<span>Voice calling</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="email">
+<span>Email</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="text_messaging ">
+<span>Text messaging</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="managing_your_calendar">
+<span>Managing your calendar</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="browsing_social_media (e.g. instagram, facebook, x)">
+<span>Browsing social media (e.g., Instagram, Facebook, X)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="listening_to_music (e.g. spotify, amazon, apple)">
+<span>Listening to music (e.g., Spotify, Amazon, Apple)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="online_shopping (e.g. amazon, target)">
+<span>Online shopping (e.g., Amazon, Target)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="ordering_food_delivery (e.g., uber eats, toast, grubhub, doordash)">
+<span>Ordering food delivery (e.g. Uber Eats, Toast, Grubhub, DoorDash)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="requesting_rides (e.g. uber, lyft)">
+<span>Requesting rides (e.g., Uber, Lyft)</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="function" value="productivity">
+<span>Productivity (e.g., Google Drive, Box, Microsoft Office)</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-next-page="end_page" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div id="end_page" class="sd-page">
+<section id="end-page" class="level1">
+<h1>End Page</h1>
+<p>You’ve completed the survey. Thank you for your participation!</p>
+<p>You may close the window now.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+<button class="btn btn-default action-button sd-enter-button" id="close-survey-button" onclick="Shiny.setInputValue('show_exit_modal', true, {priority: 'event'});" style="display: block; margin: auto;" type="button">Exit Survey</button>
+</div>
+<script>
+      Shiny.addCustomMessageHandler('closeWindow', function(message) {
+        window.close();
+        if (!window.closed) {
+          alert('Please close this tab manually to exit the survey.');
+        }
+      });
+    </script>
+</div>
+</div>
+</section>
+</div>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+    var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+
+</section>
+<section id="attribution" class="level2">
+<h2 class="anchored" data-anchor-id="attribution">Attribution</h2>
+<section id="attribution-1" class="level3">
+<h3 class="anchored" data-anchor-id="attribution-1"><strong>Attribution</strong></h3>
+<p>Vidyullatha Sathishrao</p>
+<ul>
+<li>Download survey data from supabase</li>
+<li>Wrote survey description</li>
+<li>Wrote sample description</li>
+<li>Wrote modeling section</li>
+<li>Wrote final recommendations and conclusions</li>
+<li>Wrote limitations</li>
+<li>Helped compile report with Bryce</li>
+</ul>
+<p>Stephen Hilton</p>
+<ul>
+<li>Cleaned the survey data</li>
+<li>Wrote the introduction</li>
+<li>Wrote sample conjoint</li>
+<li>Wrote the attributes section</li>
+</ul>
+<p>Bryce Huffman</p>
+<ul>
+<li>Generated utility models</li>
+<li>Cleaned the survey data to make demographic table cuts and created groups</li>
+<li>Wrote parts of introduction and modeling sections</li>
+<li>Updated abstract</li>
+<li>Compiled report with completed sections with Vidyullatha</li>
+<li>Embedded appendix html</li>
+</ul>
+<p>Faizan Mufti</p>
+<ul>
+<li>Performed market analysis</li>
+<li>Performed sensitivity model</li>
+<li>Conducted market research and cited references</li>
+<li>Wrote part of results section</li>
+</ul>
+<p>Taekwon Choi</p>
+<ul>
+<li>Performed WTP of three different estimated models</li>
+<li>Wrote part of results section</li>
+</ul>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

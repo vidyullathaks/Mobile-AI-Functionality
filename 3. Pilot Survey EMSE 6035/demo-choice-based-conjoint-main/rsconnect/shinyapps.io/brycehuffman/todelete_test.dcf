@@ -1,0 +1,12 @@
+name: todelete_test
+title: todelete_test
+username: brycehuffman
+account: brycehuffman
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 13015905
+bundleId: 9222653
+url: https://brycehuffman.shinyapps.io/todelete_test/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

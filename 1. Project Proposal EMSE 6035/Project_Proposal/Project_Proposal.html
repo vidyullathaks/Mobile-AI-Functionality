@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti">
+<meta name="dcterms.date" content="2024-09-22">
+
+<title>Mobile AI Functionality</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Project_Proposal_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Project_Proposal_files/libs/quarto-html/quarto.js"></script>
+<script src="Project_Proposal_files/libs/quarto-html/popper.min.js"></script>
+<script src="Project_Proposal_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Project_Proposal_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Project_Proposal_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Project_Proposal_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Project_Proposal_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Project_Proposal_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Project_Proposal_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#market-opportunity" id="toc-market-opportunity" class="nav-link" data-scroll-target="#market-opportunity">Market Opportunity</a>
+  <ul class="collapse">
+  <li><a href="#identify-your-customer" id="toc-identify-your-customer" class="nav-link" data-scroll-target="#identify-your-customer">Identify Your Customer</a></li>
+  <li><a href="#identify-competitors" id="toc-identify-competitors" class="nav-link" data-scroll-target="#identify-competitors">Identify Competitors</a></li>
+  <li><a href="#identify-marketsize" id="toc-identify-marketsize" class="nav-link" data-scroll-target="#identify-marketsize">Identify Marketsize</a></li>
+  </ul></li>
+  <li><a href="#product-attributes" id="toc-product-attributes" class="nav-link" data-scroll-target="#product-attributes">Product Attributes</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  <li><a href="#other-questions" id="toc-other-questions" class="nav-link" data-scroll-target="#other-questions">Other Questions</a></li>
+  <li><a href="#attribution" id="toc-attribution" class="nav-link" data-scroll-target="#attribution">Attribution</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mobile AI Functionality</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 22, 2024</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract" class="level1">
+<h1>Abstract</h1>
+<p>This study focuses on a market analysis for a mobile AI software designed and intended for personal users. The analysis intends to quantify what specific product characteristics are appealing to the targeted market segmented by various demographics via six key attributes: price, functionality, query use limits, accuracy, real-time data access, and system software integration level. The study establishes working definitions for each of these attributes to provide a baseline for this research and potential further study. Today, AI assistant tool software space is increasingly competitive with recent developments from Apple’s Siri, Google Gemini, and OpenAI’s ChatGPT offerings, among many others. The product in this study is differentiated from the competing offerings by construction: it is built outward using human-centered design thinking rather than dictated downward based on what is theoretically possible.</p>
+</section>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>The technology that is to be analyzed over the course of the project is AI technology on mobile phones. The purpose of this technology is to enhance a user’s experience with their device by enhancing their capabilities such as writing emails, generating ideas, keeping track of notifications, performing tasks such as ride hailing, and much more. Figure 1 shows a high-level diagram of how the technology functions.</p>
+<p><img src="fig1.png" class="img-fluid"></p>
+<p>Current competitors in the marketplace are wide ranging with a large difference in scope between many of them. Three widely known competitors are Apple with Apple Intelligence, ChatGPT, and Gemini from Google. These three competitors offer different entries into the marketplace with Apple Intelligence being a free offering to current Apple customers that is supposed to enhance the users use of their devices, ChatGPT is a monthly subscription Large Language Model that works in a browser or as an application, and Gemini from Google has different levels of being a free offering in their operating system to a paid subscription on other services that they offer such as Gmail. These competitors show that there are many ways to enter this market and this project will be analyzing what combination of attributes customers prefer.</p>
+</section>
+<section id="market-opportunity" class="level1">
+<h1>Market Opportunity</h1>
+<section id="identify-your-customer" class="level3">
+<h3 class="anchored" data-anchor-id="identify-your-customer">Identify Your Customer</h3>
+<p>Our target audience consists of smartphone users, and we aim to assess their willingness to pay for AI-driven functionalities through direct feedback. To achieve this, we plan to create and distribute concise surveys that gather user insights on their preferences and needs. By engaging directly with users, we will gain a clearer understanding of the perceived value that AI integration brings to their mobile experience.</p>
+<p>The survey will cover key factors such as pricing, functionality, and the overall user experience with AI technology. This will allow us to analyze which features customers prioritize, whether they are willing to pay for enhanced capabilities, and how they perceive the balance between cost and utility.</p>
+<p>By collecting this data, we aim to tailor our AI product to align with user expectations and preferences. The insights gained from this feedback will be crucial in determining the most appealing pricing structure and feature set, helping us ensure that our offering resonates with smartphone users. This feedback-driven approach will be key to refining our product’s market fit and competitive advantage in a rapidly evolving AI landscape.</p>
+</section>
+<section id="identify-competitors" class="level3">
+<h3 class="anchored" data-anchor-id="identify-competitors">Identify Competitors</h3>
+<p>Our product’s main competitors are with Apple’s Siri, Open AI’s ChatGPT, and Google Gemini. Siri is built into Apple devices and provides a free, voice-command experience focused on improving user interaction with Apple products. ChatGPT, on the other hand, is a subscription-based AI known for its advanced natural language processing capabilities, allowing for more complex conversations and problem-solving. Gemini, from Google, offers both free and paid versions, aiming to personalize the user experience based on device and application integration. In terms of comparison, Siri is free, ChatGPT charges a monthly fee, and Gemini provides both free and paid options. When it comes to functionality, ChatGPT is best for handling complex conversations, while Siri and Gemini focus on simpler, device-specific tasks. Additionally, Siri has app level access, while ChatGPT and Gemini provide more comprehensive access across devices.</p>
+<p>Competitors for AI mobile functionality include Siri, ChatGPT, and Gemini. Siri is deeply integrated with Apple devices while ChatGPT excels in natural language processing, and Gemini offers a personalized user experience.</p>
+</section>
+<section id="identify-marketsize" class="level3">
+<h3 class="anchored" data-anchor-id="identify-marketsize">Identify Marketsize</h3>
+<p>The estimated annual market size for AI-driven mobile functionalities, including competitors like Siri, ChatGPT, and Gemini, is projected to be global, with billions of units sold each year. According to recent data, there are over 7 billion smartphone users worldwide, and nearly every modern smartphone is equipped with some form of AI assistant. For example, Siri is used on 1.5 billion Apple devices globally, while Google Assistant (including Gemini) is present on over 2 billion Android devices. ChatGPT, though newer, has seen rapid growth with millions of users subscribing for its services.</p>
+<p>The market for AI assistants is expected to grow significantly as smartphones and AI functionalities become more integrated into everyday life. The growth rate is driven by increasing smartphone adoption, expanding AI capabilities, and the demand for personalized user experiences. By 2027, the market for AI-driven mobile functionalities is projected to grow at a CAGR (Compound Annual Growth Rate) of 25-30%, making AI an essential feature in the global smartphone industry.</p>
+</section>
+</section>
+<section id="product-attributes" class="level1">
+<h1>Product Attributes</h1>
+<p><strong>Price</strong>: The price will be measured in USD and will take four different forms. The first form will be a cost of $0 which is typical when the technology is integrated into another device or if a user is using the lowest level of a tiered product. The second form will be a monthly subscription, the third form will be a one-time up front cost, and the fourth form will be a one-time up front cost followed by a monthly subscription. Due to most competitors that are showing viability in the marketplace either include the technology in a pre-existing product or a charging a monthly subscription, the survey that will be sent to respondents will ask what they are willing to pay per month.</p>
+<p><strong>Functionality</strong>: The functionality is measured is the percent of daily tasks that can be augmented with the use of the AI technology. This can be dependent on what type of model the AI is, ranging from a simple Large Language Model, a natural language model, a Large Action Model, or something that is context aware.</p>
+<p><strong>Query limit</strong>: This attribute is measured by how many queries that a user is able to make to the AI model per day. Seen in competitors this can be dependent on the level of subscription that a user has to being unlimited at high tier subscriptions or when the technology is integrated into an operating system.</p>
+<p><strong>Accuracy</strong>: This is measured as a percentage and represents how often the AI outputs accurate information or accurately performs and action. This attribute will also most likely be modified based on how much access and capability the AI technology has because performing an action like hailing a ride share has a different level of difficulty then rewriting an email.</p>
+<p><strong>Real-time data access</strong>: The fifth attribute that will be included is whether or not the AI technology has access to real-time information via the internet. This is being included as a True/False because the user may or may not care about whether or not the technology has internet access depending on if they are wanting to perform tasks that require up to date information or not.</p>
+<p><strong>System software integration level</strong>: This is going to be measured by a value of 1, 2, or 3 with 1 representing no access which means that the AI will only be able to refer to pre-trained data and the current conversation. A 2 will represent app-level access where the AI can refer to and perform actions within an application. A 3 will represent device level access where the AI will be able to refer to a perform actions across the user’s device which adds additional information that may make the AI more useful but also may increase privacy concerns.<br>
+<br>
+<br>
+</p>
+<p>Table 1 lists the attributes that will be included and lists the values for some of the competitors in the marketplace. Figure 2 then takes these attributes and maps them to the diagram shown in the introduction.</p>
+<!-- ![](fig1.png) -->
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Range</th>
+<th>Units</th>
+<th>Demand</th>
+<th>Siri</th>
+<th>ChatGPT</th>
+<th>Gemini</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Price</td>
+<td>$0-$50</td>
+<td>USD/mo</td>
+<td>-</td>
+<td>$0</td>
+<td>$0-$20</td>
+<td>$0-$25</td>
+</tr>
+<tr class="even">
+<td>Functionality</td>
+<td>10%-100%</td>
+<td>% Tasks</td>
+<td>+</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr class="odd">
+<td>Query Limit</td>
+<td>Fixed-Unlimited</td>
+<td>Count</td>
+<td>+</td>
+<td>Unlimited</td>
+<td>Subscription-Dependent</td>
+<td>Unlimited</td>
+</tr>
+<tr class="even">
+<td>Accuracy</td>
+<td>10%-100%</td>
+<td>%</td>
+<td>+</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr class="odd">
+<td>Internet Access</td>
+<td>TRUE/FALSE</td>
+<td>Logical</td>
+<td>+</td>
+<td>TRUE</td>
+<td>TRUE</td>
+<td>TRUE</td>
+</tr>
+<tr class="even">
+<td>Access Level</td>
+<td>1-3*</td>
+<td>Scale</td>
+<td>+</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>*1 = no access; 2 = app-level access; 3 = full device access.</p>
+<p style="text-align:center;">
+Table 1: Product attributes
+</p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+<p><img src="fig2.png" class="img-fluid"></p>
+</section>
+<section id="research-questions" class="level1">
+<h1>Research Questions</h1>
+<ol type="1">
+<li><p><strong>How do users value the accuracy of AI technology in understanding and responding to their queries in natural language?</strong></p>
+<ul>
+<li><p>Attributes: Accuracy</p></li>
+<li><p>One of the key factors influencing how users value an AI product is its accuracy in understanding and responding to their queries in natural language. Users place significant importance on whether the AI can consistently interpret their input correctly. If they perceive the AI as accurate and reliable, they are more likely to see it as valuable and worth using regularly. On the other hand, if users experience frequent misunderstandings or inaccurate responses, they may feel that the AI lacks value, leading to frustration and abandonment of the product. This research question is essential because it explores how users value the AI’s ability to understand and respond accurately, and how this perception influences their overall satisfaction and engagement. A user’s trust in the AI’s accuracy not only affects their willingness to use the product but also plays a role in whether they consider it worth recommending or investing time and resources into. By understanding how much users value accuracy in AI, we can gain insights into which aspects of functionality are most critical to them and how that directly affects their willingness to adopt and stay loyal to the product. In essence, this question helps uncover how accuracy serves as a primary driver of user value and satisfaction, guiding product development to better meet user expectations and enhance the perceived worth of the AI technology.</p></li>
+</ul></li>
+<li><p><strong>How does the price of AI technology influence users’ desirability of accuracy?</strong></p>
+<ul>
+<li><p>Attributes: Price and Accuracy</p></li>
+<li><p>The research question explores how users desire the relationship between the price of AI technology and its accuracy, as well as their willingness to pay for premium services. Many AI products offer paid features like improved accuracy, faster response times, or the removal of limitations, but user perception of whether these features are worth the cost plays a critical role in their decision-making process. Understanding how price affects users’ perceptions of value helps to determine whether they see the benefit in paying for premium services, or if they believe free versions are sufficient for their needs. This question focuses on how users weigh the cost of AI technology against its perceived performance. If users believe that higher-priced models significantly improve their experience by offering more accurate responses, they may be more willing to pay for subscriptions or one-time purchases. Conversely, if they don’t see a clear distinction in quality between free and paid versions, they may hesitate to invest in premium options, impacting the product’s ability to attract paying customers. This research can help identify the factors that influence user behavior when choosing between free and paid AI services, shaping pricing strategies and market positioning.</p></li>
+</ul></li>
+<li><p><strong>How do users prioritize AI features like real-time updates vs. offline capabilities?</strong></p>
+<ul>
+<li><p>Attributes: Functionality and Accuracy</p></li>
+<li><p>Understanding how users prioritize AI features like real-time updates versus offline capabilities is crucial because it addresses their differing needs based on context and functionality. Real-time data access allows for more accurate and timely responses, especially for tasks requiring up-to-date information, such as checking the weather, stock prices, or news. Users who rely on this real-time accuracy may prioritize AI systems that offer constant internet connectivity. On the other hand, offline capabilities offer reliability and privacy, allowing users to access core functions without an internet connection, which is vital in areas with limited connectivity or for tasks where privacy concerns are paramount. This research question helps explore user preferences based on specific use cases, revealing how different functionalities impact their AI choices. Understanding this balance allows developers to create a product that satisfies diverse user expectations and enhances market fit.</p></li>
+</ul></li>
+<li><p><strong>What level of access do users prefer in AI technology, and how does it influence their perceptions of privacy and functionality?</strong></p>
+<ul>
+<li><p>Attribute: Access level</p></li>
+<li><p>Understanding user preferences regarding the level of access they grant to AI technology is crucial, as it directly impacts their perceptions of both privacy and functionality. Users generally face a trade-off between privacy concerns and the added convenience or functionality that comes with giving an AI greater access to their data. For instance, an AI with no access (Level 1) might be seen as more privacy-conscious, but users may feel limited in the functionality it offers. In contrast, app-level access (Level 2) allows the AI to interact within specific applications, providing more useful features while still maintaining a moderate level of privacy. At the extreme, complete data access (Level 3) gives the AI full control over the user’s data and device, which could dramatically improve functionality but may also raise significant privacy concerns. This research question explores how users balance these concerns, influencing their trust and engagement with AI products. Users who prioritize privacy may opt for limited access, while those seeking convenience may prefer higher access levels despite potential privacy risks. Understanding these preferences helps inform product design, ensuring the right balance between privacy and functionality.</p></li>
+</ul></li>
+</ol>
+</section>
+<section id="other-questions" class="level1">
+<h1>Other Questions</h1>
+<p>Among many outstanding questions regarding AI mobile tools and software, it is critical to understand key concepts of functionality, query scope, and accuracy for this specific product; these attributes are fundamental attributes to analyze market viability and interest. Although having working answers to each of these questions will provide a strong foundation for this product, it by no means is an exhaustive list of all questions relevant to the product and broader field.</p>
+<ol type="1">
+<li><strong>What and who defines functionality within a task?</strong></li>
+</ol>
+<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>Sub-questions</em></div>
+<ul>
+<li>Is functionally defined by the designer and developer or end-user, or some combination of both stakeholders?</li>
+<li>Is the definition of functionally based on user satisfaction? If so, does this change on a per-user basis?</li>
+</ul>
+<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>Proposed path for resolution</em></div>
+<ul>
+<li>Benchmark competitor approaches to functionality and performance metrics</li>
+<li>Understand historic definition of functionality for non-AI related software and SAAS tools (e.g., efficiency and management related enterprise tools)</li>
+<li>Determine differentiation of functionality definitions in personal vs.&nbsp;enterprise application (e.g., software subscriptions may be tailored in different ways depending on the audience)</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>What is the scope of a single query?</strong></li>
+</ol>
+<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>Sub-questions</em></div>
+<ul>
+<li>Does one query include all AI tool requests that are required to sufficiently complete one task or is it for each individual request?</li>
+<li>Does the scope of a query change based on the definition of a task and task completion? If so, how does it change?</li>
+<li>Does a query account for changes in the requested output (e.g., a query that requires more processing power or tokens vs.&nbsp;one with less)</li>
+</ul>
+<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>Proposed path for resolution</em></div>
+<ul>
+<li>Establish scope and definitions of task and functionality (question
+<ol type="1">
+<li></li>
+</ol></li>
+<li>Benchmark competitor approaches to query measurement (incl.&nbsp;request or task-based counting)</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>What is accuracy and how is it quantified?</strong></li>
+</ol>
+<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>Sub-questions</em></div>
+<ul>
+<li>What does accuracy measure (e.g., logical response to prompt, desired output for user, etc.)?</li>
+<li>Is accuracy measured on a macro level (e.g., platform-wide) or micro-level (e.g., user-perception or by task type)?<br>
+</li>
+<li>Is accuracy determined by the designer and developer or end-user, or some combination of both stakeholders?</li>
+<li>Is the definition of accuracy fluid between users?</li>
+</ul>
+<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>Proposed path for resolution</em></div>
+<ul>
+<li>Evaluate notion of accuracy and form hypothesis regarding its use as a metric (i.e., if it is a consistent, quantifiable index of performance)</li>
+<li>Review existing literature for LLM and generative AI relating to accuracy baselines, calculations, and metrics</li>
+<li>Benchmark competitor approaches to generative AI / LLM accuracy measurement</li>
+</ul>
+</section>
+<section id="attribution" class="level1">
+<h1>Attribution</h1>
+<ul>
+<li>Bryce wrote the abstract for the proposal, worked with Stephen on the Product Attributes table, and generated outstanding questions.</li>
+<li>Stephen created that shared file system for organization, wrote the introduction to the AI technology that is going to be studied, and explained the product attributes after working with Bryce on the Product Attributes table.</li>
+<li>Vidyullatha identified the customers of the AI technology being studied and worked with Taekwon on cataloging the research questions.</li>
+<li>Faizan identified competitors and the market size.</li>
+<li>Taekwon worked with Vidyullatha to catalog the research questions.</li>
+<li>All team members discussed all aspects of the proposal, and the individual sections were distributed across the team as described in this attribution section.</li>
+<li>All team members worked to edit the content to reach a cohesive proposal.</li>
+</ul>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>[1] [2] [3] [4] [5] [6]</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,196 @@
+---
+title: "Mobile AI Functionality: Survey Plan"
+date: September 30, 2024
+author: Taekwon Choi, Stephen Hilton, Bryce Huffman, Vidyullatha KS, Faizan Mufti
+format: html
+theme: flatly
+toc: TRUE
+editor:
+  markdown:
+    wrap: 72
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Load libraries and settings here
+library(tidyverse)
+library(here)
+knitr::opts_chunk$set(
+  warning = FALSE,
+  message = FALSE,
+  comment = "#>",
+  fig.path = "figs/", # Folder where rendered plots are saved
+  fig.width = 7.252, # Default plot width
+  fig.height = 4, # Default plot height
+  fig.retina = 3 # For better plot resolution
+)
+```
+
+
+# Target population
+
+The ideal population is a representative sample of active US smartphone users. We do not foresee any issues with reaching this population because of how prevalent the smartphone is in the US. Thus, the only eligibility requirements for people to be considered part of the target population are if they are smartphone users and use their smartphone for >50% of their daily tasks. To assess if someone is part of our target population, we will ask the following questions:
+
+- **Do you own a smartphone?**
+  - Yes [Target answer]
+  - No
+\
+\
+
+- **What percentage of your digital tasks do you do on your smartphone?**
+  - 25%
+  - 50%
+  - 75%
+  - 90%
+  - 100%
+\
+\
+
+We believe that using prolific.co to distribute our survey will be sufficient as they send out surveys to individuals from the US population, and with the prevalence of the smartphone, we believe that we will be able to capture our target audience using the above questions. 
+
+
+## Attributes and Levels for Choice Questions
+
+##### **If these were your only options, which AI-enabled smartphone software service would you choose?** \
+
+![](fig.png)
+<p style="text-align:center;">
+
+Table 1: Attributes and Levels
+\
+\
+
+# Other survey content
+
+
+## Welcome page
+
+Welcome and thank you for taking our survey. We are a student group from The George Washington University, and we are interested in what would make having an AI software service on your smartphone desirable to you.
+
+## Consent page
+
+This survey is being conducted by students at The George Washington University. We will not be collecting any identifying data, such as your name or address. The entire survey will take approximately 10 to 15 minutes to complete. Your participation is voluntary, and you may stop the survey at any time. 
+ 
+By taking this survey, I acknowledge that I am at least 18 years of age. I also acknowledge that my participation in this survey is voluntary and that I may withdraw at any time. 
+
+- **I have read and understand the above information.**
+  - Yes [Target answer]
+  - No
+\
+\
+
+## Education information
+
+[1] **Price**: The amount you are willing to pay per month for the AI software service. 
+
+[2] **Functionality**: Tasks the AI software can assist with or complete, such as posting to social media, reading text messages, ordering food, making reservations, transcribing call, etc. If the AI software service has multiple functions, then the functions can work together. 
+
+[3] **Question limit**: The number of times you can ask something of the AI software per day (e.g., Asking can you revise this email counts as one question) 
+ 
+[4] **Internet access**: Whether the application access information from the internet (e.g., current weather, restaurant location) 
+
+
+## Critical respondent information
+
+- **What is your age range? [select one]** 
+  - 18-24
+  - 25-34
+  - 35-44
+  - 45-54
+  - 55-64
+  - 65 and above
+  - Prefer not to say
+\
+\
+
+- **What is your current gender identity? [select one]**
+  - Male
+  - Female
+  - Non-binary
+  - Other
+  - Prefer not to say
+\
+\
+
+- **What is your income level? [select one]**
+  - Less than $10,000
+  - $10,000 to $24,999
+  - $25,000 to $49,999
+  - $50,000 to $74,999
+  - $75,000 to $99,999
+  - $100,000 to $149,999
+  - $150,000 or more
+  - Prefer not to say
+\
+\
+
+- **I identify my race as (select all that apply)** 
+  - White
+  - African American
+  - Asian
+  - Hispanic/Latino
+  - American Indian/Alaska Native
+  - Native Hawaiian/Pacific Islander
+  - Prefer not to say
+\
+\
+
+- **What job sector do you work? [select one]**
+  - Agriculture
+  - Data Processing
+  - Defense
+  - Education
+  - Entertainment
+  - Finance
+  - Food Services
+  - Health Care
+  - Hotel Services
+  - IT
+  - Legal
+  - Marketing
+  - Professional Services
+  - Utilities
+  - Other
+  - Prefer not to say
+\
+\
+
+## Other questions
+
+- **What is your income level? [select one]**
+  - 1 [Few digital skills]
+  - 2
+  - 3
+  - 4
+  - 5 [Advanced digital user]
+\
+\
+
+- **Who makes your smartphone? [select one]**
+  - Apple
+  - Google
+  - Samsung
+  - Huawei
+  - Unsure
+  - Other
+\
+\
+
+- **Which of the following functions of your smartphone do you use? [select all that apply]** 
+  - Voice calling 
+  - Email 
+  - Text messaging 
+  - Managing your calendar 
+  - Browsing social media (e.g., Instagram, Facebook, X) 
+  - Listening to music (e.g., Spotify, Amazon, Apple) 
+  - Online shopping (e.g., Amazon, Target) 
+  - Ordering food delivery (e.g., Uber Eats, Toast, Grubhub, DoorDash) 
+  - Requesting rides (e.g., Uber, Lyft) 
+\
+\
+
+# Attribution 
+ 
+All members contributed equally.  

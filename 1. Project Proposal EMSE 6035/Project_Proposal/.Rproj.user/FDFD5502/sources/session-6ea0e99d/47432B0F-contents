@@ -1,0 +1,64 @@
+---
+title: "AI Mobile Functionality"
+authors: "Stephen, Bryce Huffman, Vidyullatha, Taekwon Choi, Faizan Mufti"
+date: "2024"
+---
+
+# Abstract
+
+This study focuses on a market analysis for a mobile AI software designed and intended for personal users. The analysis intends to quantify what specific product characteristics are appealing to the targeted market segmented by various demographics via six key attributes: price, functionality, query use limits, accuracy, real-time data access, and system software integration level. The study establishes working definitions for each of these attributes to provide a baseline for this research and potential further study. Today, AI assistant tool software space is increasingly competitive with recent developments from Apple’s Siri, Google Gemini, and OpenAI’s ChatGPT offerings, among many others. The product in this study is differentiated from the competing offerings by construction: it is built outward using human-centered design thinking rather than dictated downward based on what is theoretically possible.
+
+
+# Introduction
+
+The technology that is to be analyzed over the course of the project is AI technology on mobile phones. The purpose of this technology is to enhance a user’s experience with their device by enhancing their capabilities such as writing emails, generating ideas, keeping track of notifications, performing tasks such as ride hailing, and much more. Figure 1 shows a high-level diagram of how the technology functions.
+
+![Figure 1: AI on Mobile Device Diagram](/Users/vidyullatha/Downloads/Marketing\ Analytics\ /Project\ Proposal\ Quarto/Project_Proposal/Figure\ 1\ AI\ on\ Mobile\ Device\ Diagram\ .png
+)
+
+Three main competitors are Apple’s Siri, ChatGPT, and Google Gemini. Each offers different features from voice-command systems to subscription-based large language models. This study will explore which combination of attributes users prefer.
+
+# Market Opportunity
+
+## Identify Your Customer
+
+Our target audience includes smartphone users. We will assess their willingness to pay for AI-driven functionalities through surveys. By gathering insights on pricing, functionality, and user experience, we aim to tailor our product to meet user expectations.
+
+## Identify Competitors
+
+Competitors include Siri, ChatGPT, and Gemini, each offering distinct pricing models, functionalities, and user access levels.
+
+# Product Attributes
+
+| Feature         | Range           | Units    | Demand | Siri      | ChatGPT                | Gemini    |
+|-----------|-----------|-----------|-----------|-----------|-----------|-----------|
+| Price           | \$0-\$50        | USD/mo   | \-     | \$0       | \$0-\$20               | \$0-\$25  |
+| Functionality   | 10%-100%        | \% Tasks | \+     | N/A       | N/A                    | N/A       |
+| Query Limit     | Fixed-Unlimited | Count    | \+     | Unlimited | Subscription-Dependent | Unlimited |
+| Accuracy        | 10%-100%        | \%       | \+     | N/A       | N/A                    | N/A       |
+| Internet Access | TRUE/FALSE      | Logical  | \+     | TRUE      | TRUE                   | TRUE      |
+| Access Level    | 1-3             | Scale    | \+     | 3         | 1                      | 3         |
+
+1 = no access; 2 = app-level access; 3 = full device access.
+
+# Research Questions
+
+1.  **How do users value the accuracy of AI technology?**
+    -   Attributes: Accuracy
+2.  **How does the price of AI technology influence users' desirability of accuracy?**
+    -   Attributes: Price and Accuracy
+3.  **How do users prioritize real-time updates vs. offline capabilities?**
+    -   Attributes: Functionality and Accuracy
+4.  **What level of access do users prefer in AI technology, and how does it influence privacy perceptions?**
+    -   Attribute: Access level
+
+# Other Questions
+
+1.  What and who defines functionality within a task?
+2.  What is the scope of a single query?
+3.  What is accuracy, and how is it quantified?
+
+# References
+
+1.  Statista: "Number of smartphone users worldwide from 2016 to 2027." Statista, 2023.
+2.  IDC Blog: "Top 10 Worldwide IT Industry 2024 Predictions."
